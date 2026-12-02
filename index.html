@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML & CSS Revision Quiz - Set 2</title>
+    <!-- Pixel Header Font & Handwritten Note Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-blue: #E0F2FE;        /* Soft Sky Blue */
+            --blue-accent: #BAE6FD;    /* Light Blue Card Accent */
+            --blue-dark: #0284C7;      /* Primary Accent Blue */
+            --border-dark: #0F172A;    /* Deep Slate Border */
+            --color-correct: #4ADE80;  /* Response Green */
+            --color-wrong: #F87171;    /* Response Red */
+            --text-main: #0F172A;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background-color: var(--bg-blue);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- BACKGROUND CANVAS: FLOATING CANDY SPIRALS --- */
+        #spiralCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        /* --- MAIN QUIZ CARD --- */
+        .quiz-card {
+            width: 100%;
+            max-width: 980px;
+            background: #FFFFFF;
+            border: 4px solid var(--border-dark);
+            border-radius: 20px;
+            box-shadow: 8px 8px 0px var(--border-dark);
+            overflow: hidden;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hud-topbar {
+            background: var(--blue-accent);
+            border-bottom: 4px solid var(--border-dark);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .hud-badge {
+            background: #FFFFFF;
+            border: 2px solid var(--border-dark);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 3px 3px 0px var(--border-dark);
+            font-size: 14px;
+        }
+
+        .game-view {
+            display: none;
+            padding: 24px 28px;
+        }
+
+        .game-view.active {
+            display: block;
+        }
+
+        /* --- COVER SCREEN --- */
+        .home-layout {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .main-heading {
+            font-family: 'Press Start 2P', cursive;
+            font-size: 30px;
+            color: var(--text-main);
+            margin-bottom: 24px;
+            line-height: 1.4;
+            text-shadow: 4px 4px 0px #7DD3FC;
+        }
+
+        .btn-gameplay {
+            background: #38BDF8;
+            color: #0F172A;
+            border: 3px solid var(--border-dark);
+            padding: 13px 36px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 14px;
+            cursor: pointer;
+            box-shadow: 4px 4px 0px var(--border-dark);
+            transition: transform 0.1s, box-shadow 0.1s, background-color 0.1s;
+        }
+
+        .btn-gameplay:hover {
+            background: #0284C7;
+            color: #FFFFFF;
+        }
+
+        .btn-gameplay:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--border-dark);
+        }
+
+        /* --- ARENA SUBBAR --- */
+        .arena-subbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 12px;
+            min-height: 28px;
+        }
+
+        .level-headline {
+            font-weight: bold;
+            font-size: 13px;
+            color: #0369A1;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .progress-timer-bar {
+            width: 180px;
+            height: 24px;
+            background: #E2E8F0;
+            border: 2px solid var(--border-dark);
+            border-radius: 999px;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .timer-progress-fill {
+            height: 100%;
+            width: 100%;
+            background: #38BDF8;
+            transition: width 0.1s linear;
+        }
+
+        .timer-text-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 12px;
+            font-weight: bold;
+            color: var(--text-main);
+        }
+
+        /* --- QUESTION PROMPT FRAME --- */
+        .problem-description-card {
+            background-color: #F0F9FF;
+            border: 3px solid var(--border-dark);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 16px;
+            box-shadow: 4px 4px 0px var(--border-dark);
+        }
+
+        .problem-prompt-text {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.5;
+            color: #0F172A;
+        }
+
+        .hl-blue {
+            color: #0284C7;
+            background: #E0F2FE;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1.5px solid #0284C7;
+        }
+
+        .hl-purple {
+            color: #7C3AED;
+            background: #EDE9FE;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1.5px solid #7C3AED;
+        }
+
+        .hl-teal {
+            color: #0D9488;
+            background: #CCFBF1;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1.5px solid #0D9488;
+        }
+
+        .hl-orange {
+            color: #C2410C;
+            background: #FFEDD5;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1.5px solid #C2410C;
+        }
+
+        /* --- SAMPLE BROWSER MOCKUP --- */
+        .sample-mockup-box {
+            margin-top: 12px;
+            background: #FFFFFF;
+            border: 2px solid var(--border-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 3px 3px 0px var(--border-dark);
+        }
+
+        .sample-mockup-bar {
+            background: #E2E8F0;
+            border-bottom: 2px solid var(--border-dark);
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 700;
+            color: #334155;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sample-dots {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .sample-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #94A3B8;
+            display: inline-block;
+        }
+
+        .sample-mockup-body {
+            padding: 12px 16px;
+            font-size: 14px;
+        }
+
+        /* --- INTERACTIVE WORKSPACE --- */
+        .interactive-workspace {
+            margin-bottom: 16px;
+        }
+
+        .token-pool {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 14px;
+            background: #F8FAFC;
+            border: 2px dashed #64748B;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            min-height: 60px;
+            align-items: center;
+        }
+
+        .token-pool.vertical-pool {
+            flex-direction: column;
+            align-items: stretch;
+        }
+
+        .token-pool.vertical-pool .drag-chip {
+            width: 100%;
+            text-align: center;
+        }
+
+        .drag-chip {
+            background: #FFFFFF;
+            border: 2px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 8px 14px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            font-weight: 700;
+            color: #0F172A;
+            cursor: grab;
+            box-shadow: 3px 3px 0px var(--border-dark);
+            transition: transform 0.1s, background-color 0.15s;
+        }
+
+        .drag-chip:hover {
+            background: #E0F2FE;
+            transform: translateY(-2px);
+        }
+
+        .drag-chip:active {
+            cursor: grabbing;
+        }
+
+        .drag-chip.chip-correct {
+            background: var(--color-correct) !important;
+            color: #064E3B !important;
+            border-color: #064E3B !important;
+        }
+
+        .drag-chip.chip-wrong {
+            background: var(--color-wrong) !important;
+            color: #7F1D1D !important;
+            border-color: #7F1D1D !important;
+        }
+
+        /* --- TWO-BUCKET LAYOUT (Q1 & Q7) --- */
+        .buckets-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .drop-bucket {
+            background: #FFFFFF;
+            border: 3px solid var(--border-dark);
+            border-radius: 14px;
+            padding: 14px;
+            min-height: 170px;
+            box-shadow: 4px 4px 0px var(--border-dark);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .drop-bucket.drag-over {
+            background: #E0F2FE;
+            border-color: #0284C7;
+        }
+
+        .bucket-header {
+            font-weight: 800;
+            font-size: 14px;
+            text-align: center;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #CBD5E1;
+        }
+
+        .bucket-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            flex: 1;
+            align-content: flex-start;
+        }
+
+        /* --- SPLIT / THREE-COLUMN LAYOUTS --- */
+        .split-sample-grid {
+            display: grid;
+            grid-template-columns: 290px 1fr;
+            gap: 16px;
+            align-items: start;
+        }
+
+        .side-panel-card {
+            background: #F8FAFC;
+            border: 3px solid var(--border-dark);
+            border-radius: 14px;
+            padding: 14px;
+            box-shadow: 4px 4px 0px var(--border-dark);
+        }
+
+        .side-panel-title {
+            font-weight: 800;
+            font-size: 13px;
+            color: #0369A1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        /* --- CODE BUILDER & FILL-IN-THE-BLANKS --- */
+        .code-builder-box {
+            background: #0F172A;
+            color: #E2E8F0;
+            border: 3px solid var(--border-dark);
+            border-radius: 14px;
+            padding: 16px 18px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13.5px;
+            line-height: 1.9;
+            box-shadow: 4px 4px 0px var(--border-dark);
+        }
+
+        .code-slot {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 120px;
+            min-height: 30px;
+            padding: 2px 10px;
+            margin: 2px 3px;
+            background: #1E293B;
+            border: 2px dashed #38BDF8;
+            border-radius: 8px;
+            color: #7DD3FC;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 12.5px;
+            font-weight: bold;
+            vertical-align: middle;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .code-slot.drag-over {
+            background: #0369A1;
+            border-style: solid;
+        }
+
+        .code-slot.filled {
+            background: #E0F2FE;
+            color: #0F172A;
+            border: 2px solid #38BDF8;
+        }
+
+        .code-slot.slot-correct {
+            background: var(--color-correct) !important;
+            color: #064E3B !important;
+            border: 2px solid #064E3B !important;
+        }
+
+        .code-slot.slot-wrong {
+            background: var(--color-wrong) !important;
+            color: #7F1D1D !important;
+            border: 2px solid #7F1D1D !important;
+        }
+
+        .paired-block-wrapper {
+            border: 2px solid #38BDF8;
+            border-radius: 10px;
+            padding: 8px 12px;
+            margin: 6px 0;
+            background: rgba(30, 41, 59, 0.85);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .paired-tag-line {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            font-weight: bold;
+            color: #BAE6FD;
+        }
+
+        .paired-inner-placeholder {
+            padding-left: 16px;
+            font-size: 12px;
+            color: #94A3B8;
+            font-style: italic;
+        }
+
+        .paired-block-wrapper.slot-correct {
+            background: rgba(74, 222, 128, 0.25) !important;
+            border-color: var(--color-correct) !important;
+        }
+
+        .paired-block-wrapper.slot-correct .paired-tag-line {
+            color: #86EFAC !important;
+        }
+
+        .paired-block-wrapper.slot-wrong {
+            background: rgba(248, 113, 113, 0.25) !important;
+            border-color: var(--color-wrong) !important;
+        }
+
+        .paired-block-wrapper.slot-wrong .paired-tag-line {
+            color: #FCA5A5 !important;
+        }
+
+        /* --- 2x2 SELECTION GRID (Q8-Q10) --- */
+        .choices-stack-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .choice-item-btn {
+            background: #FFFFFF;
+            border: 2px solid var(--border-dark);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: left;
+            box-shadow: 3px 3px 0px var(--border-dark);
+            transition: transform 0.05s, box-shadow 0.05s;
+            white-space: pre-wrap;
+            font-family: 'Courier New', Courier, monospace;
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+        }
+
+        .choice-item-btn:hover {
+            background: #E0F2FE;
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px var(--border-dark);
+        }
+
+        .choice-item-btn.flash-green { 
+            background-color: var(--color-correct) !important; 
+            font-weight: bold; 
+            color: #064E3B;
+        }
+
+        .choice-item-btn.flash-red { 
+            background-color: var(--color-wrong) !important; 
+            font-weight: bold; 
+            color: #7F1D1D;
+        }
+
+        /* --- UNIFORM EXPLANATION DRAWER --- */
+        .explanation-review-box {
+            display: none;
+            background: #F0FDF4;
+            border: 2px solid var(--border-dark);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 16px;
+            box-shadow: 3px 3px 0px var(--border-dark);
+        }
+
+        .explanation-label-tag {
+            font-weight: 700;
+            color: #166534;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+
+        .explanation-body-text {
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.5;
+            color: #1F2937;
+            white-space: pre-line;
+        }
+
+        .footer-action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-secondary {
+            background: #E2E8F0;
+            color: #0F172A;
+            border: 2px solid var(--border-dark);
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--border-dark);
+        }
+
+        .btn-secondary:hover {
+            background: #CBD5E1;
+        }
+
+        /* --- SAMPLE TIMETABLE STYLING --- */
+        .sample-tt {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            background: #FFFFFF;
+        }
+
+        .sample-tt th, .sample-tt td {
+            border: 1.5px solid #0F172A;
+            padding: 6px 8px;
+            text-align: left;
+        }
+
+        .sample-tt th {
+            background: #BAE6FD;
+            font-weight: 800;
+        }
+
+        /* --- REPORT CARD & HANDWRITTEN NOTE --- */
+        .score-metrics-card {
+            background: #F0F9FF;
+            border: 3px solid var(--border-dark);
+            border-radius: 14px;
+            padding: 18px;
+            max-width: 580px;
+            margin: 0 auto 20px auto;
+            text-align: left;
+            box-shadow: 4px 4px 0px var(--border-dark);
+        }
+
+        .score-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 13px;
+            border-bottom: 2px dashed #93C5FD;
+            padding-bottom: 5px;
+        }
+
+        .handwritten-note-card {
+            background: #FEF9C3;
+            border: 3px solid #854D0E;
+            border-radius: 14px;
+            padding: 20px 24px;
+            max-width: 620px;
+            margin: 0 auto 24px auto;
+            text-align: left;
+            box-shadow: 5px 5px 0px #854D0E;
+            position: relative;
+        }
+
+        .handwritten-title {
+            font-family: 'Caveat', cursive;
+            font-size: 26px;
+            color: #713F12;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .handwritten-body {
+            font-family: 'Caveat', cursive;
+            font-size: 21px;
+            line-height: 1.35;
+            color: #451A03;
+        }
+
+        .handwritten-signature {
+            font-family: 'Caveat', cursive;
+            font-size: 24px;
+            text-align: right;
+            color: #713F12;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        /* --- DETAILED REVIEW TABS --- */
+        .review-section {
+            margin-top: 24px;
+            border-top: 3px solid var(--border-dark);
+            padding-top: 20px;
+            text-align: left;
+        }
+
+        .review-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+            justify-content: center;
+        }
+
+        .tab-btn {
+            background: #FFFFFF;
+            border: 2px solid var(--border-dark);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--border-dark);
+        }
+
+        .tab-btn.active {
+            background: #0284C7;
+            color: #FFFFFF;
+        }
+
+        .review-item {
+            background: #FFFFFF;
+            border: 2px solid var(--border-dark);
+            border-radius: 10px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            box-shadow: 2px 2px 0px var(--border-dark);
+        }
+
+        .review-item.correct {
+            border-left: 8px solid var(--color-correct);
+        }
+
+        .review-item.wrong {
+            border-left: 8px solid var(--color-wrong);
+        }
+
+        @media (max-width: 820px) {
+            .buckets-grid, .split-sample-grid, .choices-stack-grid {
+                grid-template-columns: 1fr;
+            }
+            .main-heading {
+                font-size: 22px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ANIMATED FLOATING SPIRALS CANVAS -->
+    <canvas id="spiralCanvas"></canvas>
+
+    <div class="quiz-card">
+        <!-- TOP HUD -->
+        <div class="hud-topbar">
+            <div id="hud-index-tracker" class="hud-badge">Question 1/10</div>
+            <div id="hud-score-tracker" class="hud-badge">Score: 0</div>
+        </div>
+
+        <!-- VIEW 1: HOME COVER -->
+        <div id="view-home" class="game-view active">
+            <div class="home-layout">
+                <h1 class="main-heading">HTML &amp; CSS Revision</h1>
+                <p style="color: #0369A1; font-weight: 600; margin-bottom: 28px;">10 Interactive Challenges • Tables, Lists, Styling &amp; Attributes</p>
+                <button id="btn-start-quiz" class="btn-gameplay" onclick="initializeQuizArena()">Start Exploring</button>
+            </div>
+        </div>
+
+        <!-- VIEW 2: QUIZ ARENA -->
+        <div id="view-arena" class="game-view">
+            <div class="arena-subbar">
+                <div id="arena-level-header" class="level-headline">Part 1: Attributes, Image Styling &amp; Page Structure</div>
+                <div id="arena-timer-container" class="progress-timer-bar">
+                    <div id="arena-timer-fill" class="timer-progress-fill"></div>
+                    <span id="arena-timer-text" class="timer-text-overlay">60s</span>
+                </div>
+            </div>
+
+            <div id="arena-prompt-frame" class="problem-description-card">
+                <div id="arena-question-text" class="problem-prompt-text">Loading question prompt...</div>
+                <div id="arena-sample-preview"></div>
+            </div>
+
+            <!-- DYNAMIC INTERACTIVE WORKSPACE -->
+            <div id="arena-interactive-workspace" class="interactive-workspace"></div>
+
+            <!-- EXPLANATION DRAWER -->
+            <div id="arena-explanation-drawer" class="explanation-review-box">
+                <div class="explanation-label-tag">Explanation</div>
+                <p id="explanation-body-text" class="explanation-body-text">Explanation details...</p>
+            </div>
+
+            <div class="footer-action-row">
+                <button id="btn-reset-board" class="btn-secondary" style="display: none;">Reset Blocks</button>
+                <div style="margin-left: auto; display: flex; gap: 10px;">
+                    <button id="btn-submit-answer" class="btn-gameplay" style="display: none; font-size: 14px; padding: 10px 24px;">Submit Answer</button>
+                    <button id="btn-next-step" class="btn-gameplay" style="display: none; font-size: 14px; padding: 10px 24px;">Next Question</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- VIEW 3: REPORT & REVIEW CARD -->
+        <div id="view-report" class="game-view">
+            <div class="home-layout" style="padding: 10px 0px;">
+                <h2 class="main-heading" style="font-size: 22px; margin-bottom: 18px;">REVISION REPORT CARD</h2>
+
+                <!-- SCORE METRICS -->
+                <div class="score-metrics-card">
+                    <div class="score-row">
+                        <span>Part 1: Attributes, Styling &amp; Layouts (Q1-5)</span>
+                        <span id="rep-l1-score" style="color: #0369A1;">0 / 5</span>
+                    </div>
+                    <div class="score-row">
+                        <span>Part 2: Tables, Properties &amp; Formatting (Q6-10)</span>
+                        <span id="rep-l2-score" style="color: #0369A1;">0 / 5</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; padding-top: 4px; color: #15803D;">
+                        <span>CORRECT ANSWERS</span>
+                        <span id="rep-correct-count">0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; padding-top: 4px; color: #DC2626;">
+                        <span>WRONG / MISSED ANSWERS</span>
+                        <span id="rep-wrong-count">0</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 17px; padding-top: 6px; border-top: 2px solid #93C5FD; margin-top: 6px; color: #0F172A;">
+                        <span>TOTAL SCORE</span>
+                        <span id="rep-grand-total">0 / 10</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; padding-top: 4px; color: #0284C7;">
+                        <span>PERCENTAGE</span>
+                        <span id="rep-percentage">0%</span>
+                    </div>
+                </div>
+
+                <!-- HANDWRITTEN NOTE FROM TUTOR PRIYADARSHINI -->
+                <div class="handwritten-note-card">
+                    <div class="handwritten-title">Dear Web Designer,</div>
+                    <p id="handwritten-note-body" class="handwritten-body">
+                        Wonderful job completing this HTML &amp; CSS revision! Mastering table attributes, dashed image borders, Roman ordered lists, and text formatting gives you full control over how your webpages look. Keep building!
+                    </p>
+                    <div class="handwritten-signature">— Tutor Priyadarshini</div>
+                </div>
+
+                <!-- DETAILED QUESTION LOG TABS -->
+                <div class="review-section">
+                    <div class="review-tabs">
+                        <button class="tab-btn active" onclick="filterReviewLogs('all', this)">All (10)</button>
+                        <button class="tab-btn" onclick="filterReviewLogs('correct', this)">Correct</button>
+                        <button class="tab-btn" onclick="filterReviewLogs('wrong', this)">Needs Review</button>
+                    </div>
+                    <div id="review-items-container"></div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <button id="btn-restart-quiz" class="btn-gameplay" style="font-size: 15px; padding: 12px 30px;">Restart Revision</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 10 INTERACTIVE HTML & CSS REVISION QUESTIONS (SET 2)
+        const fullQuizChallengesRepo = [
+            // --- Q1: TWO-BUCKET SORTING (TABLE ATTRIBUTES VS OTHER ATTRIBUTES) ---
+            {
+                type: "buckets",
+                promptHtml: `Question 1: Sort the items into <span class="hl-teal">Table Attributes</span> and <span class="hl-orange">Other HTML Attributes</span>.`,
+                plainPrompt: "Question 1: Sort the attributes into Table Attributes and Other HTML Attributes.",
+                bucketA: { id: "table_attr", title: "Table Attributes", colorClass: "hl-teal" },
+                bucketB: { id: "other_attr", title: "Other HTML Attributes", colorClass: "hl-orange" },
+                items: [
+                    { id: "a1", label: "rowspan", target: "table_attr" },
+                    { id: "a2", label: "colspan", target: "table_attr" },
+                    { id: "a3", label: "cellpadding", target: "table_attr" },
+                    { id: "a4", label: "border", target: "table_attr" },
+                    { id: "a5", label: "src", target: "other_attr" },
+                    { id: "a6", label: "href", target: "other_attr" },
+                    { id: "a7", label: "alt", target: "other_attr" },
+                    { id: "a8", label: "type", target: "other_attr" }
+                ],
+                explanation: "rowspan, colspan, cellpadding, and border are used to configure HTML tables, whereas src, href, alt, and type belong to images, links, and lists."
+            },
+
+            // --- Q2: IMAGE WITH DASHED RED BORDER & DIMENSIONS (STYLE ATTRIBUTE BUILDER) ---
+            {
+                type: "styled_image",
+                promptHtml: `Question 2: Drag the matching CSS properties into the <span class="hl-purple">style</span> attribute to recreate the sample image with a dashed red border.`,
+                plainPrompt: "Question 2: Style the image with width, height, and border: 2px dashed red.",
+                sampleHtml: `
+                    <div class="sample-mockup-box">
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Output (Width: 160px, Height: 100px, Dashed Red Border)</div>
+                        <div class="sample-mockup-body" style="display:flex; align-items:center; gap:14px;">
+                            <div style="width:160px; height:100px; border: 2px dashed red; border-radius:6px; background: linear-gradient(135deg, #BAE6FD 0%, #7DD3FC 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; color:#0F172A; font-size:12px;">
+                                <span style="font-size:24px;">🌄</span>
+                                <span>nature.jpg</span>
+                            </div>
+                            <span style="font-size:12.5px; color:#475569; font-weight:600;">Image has 160px width, 100px height, and a 2px dashed red border.</span>
+                        </div>
+                    </div>
+                `,
+                tokens: ["width", "height", "border", "bgcolor", "font-family", "text-align"],
+                expectedSlots: ["width", "height", "border"],
+                explanation: "Inside the style attribute, width and height set the image size, while border: 2px dashed red; sets the width, dashed style, and red color together."
+            },
+
+            // --- Q3: COLORS OF THE RAINBOW (ORANGE PAGE + PAIRED TAGS) ---
+            {
+                type: "rainbow_page",
+                promptHtml: `Question 3: Build the HTML page structure to match the <span class="hl-orange">orange</span> webpage titled <strong>Colors of the Rainbow</strong>.`,
+                plainPrompt: "Question 3: Build the orange webpage with the title 'Colors of the Rainbow'.",
+                sampleHtml: `
+                    <div class="sample-mockup-box">
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Tab: Colors of the Rainbow</div>
+                        <div class="sample-mockup-body" style="background:#FB923C; color:#FFFFFF; font-weight:800; min-height:54px;">
+                            <div style="font-size:16px; margin-bottom:2px;">Colors of the Rainbow</div>
+                            <div style="font-size:12px; font-weight:600;">Red, Orange, Yellow, Green, Blue, Indigo, Violet</div>
+                        </div>
+                    </div>
+                `,
+                blocks: [
+                    { id: "r_html", open: "<html>", close: "</html>", innerHint: "", targetSlot: 0 },
+                    { id: "r_head", open: "<head>", close: "</head>", innerHint: "", targetSlot: 1 },
+                    { id: "r_title_ok", open: "<title>Colors of the Rainbow", close: "</title>", innerHint: "", targetSlot: 2 },
+                    { id: "r_title_bad", open: "<title>My Red Page", close: "</title>", innerHint: "", targetSlot: -1 },
+                    { id: "r_body_orange", open: '<body bgcolor="orange">', close: "</body>", innerHint: "<h1>Colors of the Rainbow</h1>", targetSlot: 3 },
+                    { id: "r_body_green", open: '<body bgcolor="green">', close: "</body>", innerHint: "<h1>Colors of the Rainbow</h1>", targetSlot: -1 }
+                ],
+                explanation: 'Place <title>Colors of the Rainbow</title> inside <head> for the browser tab title, and use <body bgcolor="orange"> to make the page background orange.'
+            },
+
+            // --- Q4: ORDERED LIST OF MAMMALS (ROMAN I, II, III) ---
+            {
+                type: "mammals_list",
+                promptHtml: `Question 4: Complete the ordered list of mammals using <span class="hl-blue">Roman numerals (I, II, III)</span> to match the sample output.`,
+                plainPrompt: "Question 4: Build an ordered list of mammals with Roman numerals (I, II, III).",
+                tokens: [
+                    "<ol", 'type="I">', "<li>Dolphin</li>", "<li>Elephant</li>", "<li>Tiger</li>", "</ol>",
+                    "<ul", 'type="1">', 'type="A">', "</ul>"
+                ],
+                expectedSlots: [
+                    "<ol", 'type="I">', "<li>Dolphin</li>", "<li>Elephant</li>", "<li>Tiger</li>", "</ol>"
+                ],
+                explanation: 'An ordered list uses <ol type="I"> to display uppercase Roman numerals (I, II, III) with each mammal wrapped in <li>...</li>.'
+            },
+
+            // --- Q5: MY SCHOOL PARAGRAPH (CENTERED BOLD H1 + GREEN PARAGRAPH) ---
+            {
+                type: "my_school",
+                promptHtml: `Question 5: Drag the correct tags and color into the code below to match the <span class="hl-teal">My School</span> sample output.`,
+                plainPrompt: "Question 5: Style the centered bold 'My School' heading and green paragraph text.",
+                sampleHtml: `
+                    <div class="sample-mockup-box">
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Output</div>
+                        <div class="sample-mockup-body">
+                            <h1 style="text-align:center; font-weight:bold; font-size:18px; margin-bottom:6px; color:#0F172A;">My School</h1>
+                            <p style="color:green; font-size:13px; line-height:1.45; margin:0;">
+                                My school has a big library and a sunny playground. Our teachers help us learn coding and science every day. I love spending time there with my friends.
+                            </p>
+                        </div>
+                    </div>
+                `,
+                tokens: ["<h1>", "</h1>", "<p", "green", "</p>", "<h6>", "red", "<div>"],
+                expectedSlots: ["<h1>", "</h1>", "<p", "green", "</p>"],
+                explanation: 'Use <h1>...</h1> with text-align: center; for the main centered bold heading, and <p style="color: green;">...</p> for the green paragraph.'
+            },
+
+            // --- Q6: MY TIME TABLE (3 ROWS x 2 COLUMNS TABLE BUILDER) ---
+            {
+                type: "timetable",
+                promptHtml: `Question 6: Complete the HTML code for <span class="hl-blue">My Time Table</span> shown on the left by dropping the right tags line by line.`,
+                plainPrompt: "Question 6: Complete the HTML table code for My Time Table.",
+                tokens: ["<table>", "<tr>", "<th>", "</th>", "<td>", "</td>", "</tr>", "</table>"],
+                expectedSlots: ["<table>", "<tr>", "<th>", "</th>", "<td>", "</td>", "</tr>", "</table>"],
+                explanation: "An HTML table starts with <table>, uses <tr> for each row, <th> for header cells, and <td> for table data cells."
+            },
+
+            // --- Q7: TWO-BUCKET SORTING (HTML ATTRIBUTES VS CSS PROPERTIES) ---
+            {
+                type: "buckets",
+                promptHtml: `Question 7: Separate the <span class="hl-blue">HTML Attributes</span> from the <span class="hl-purple">CSS Properties</span>.`,
+                plainPrompt: "Question 7: Differentiate between HTML Attributes and CSS Properties.",
+                bucketA: { id: "attrs", title: "HTML Attributes", colorClass: "hl-blue" },
+                bucketB: { id: "css_props", title: "CSS Properties", colorClass: "hl-purple" },
+                items: [
+                    { id: "c1", label: "src", target: "attrs" },
+                    { id: "c2", label: "href", target: "attrs" },
+                    { id: "c3", label: "style", target: "attrs" },
+                    { id: "c4", label: "bgcolor", target: "attrs" },
+                    { id: "c5", label: "border", target: "css_props" },
+                    { id: "c6", label: "background-color", target: "css_props" },
+                    { id: "c7", label: "color", target: "css_props" },
+                    { id: "c8", label: "font-family", target: "css_props" }
+                ],
+                explanation: "src, href, style, and bgcolor are HTML attributes written inside tags, while border, background-color, color, and font-family are CSS style properties."
+            },
+
+            // --- Q8: JOINED TABLE BORDERS (MULTIPLE CHOICE - NO TIMER) ---
+            {
+                type: "mcq",
+                promptHtml: `Question 8: Which CSS style is needed to create an HTML table with single, joined borders instead of double borders?`,
+                plainPrompt: "Question 8: Which style is needed to create a table with joined borders?",
+                choices: [
+                    "border-collapse: collapse;",
+                    "border-join: single;",
+                    "table-border: merge;",
+                    "border-spacing: merge;"
+                ],
+                correctIdx: 0,
+                explanation: "border-collapse: collapse; merges adjacent cell borders into a single clean border line."
+            },
+
+            // --- Q9: MERGE ROWS ATTRIBUTE WITH SAMPLE (MULTIPLE CHOICE - NO TIMER) ---
+            {
+                type: "mcq",
+                promptHtml: `Question 9: Look at the sample table below where two rows are merged vertically in the first column. Which attribute should I use to merge rows?`,
+                plainPrompt: "Question 9: Which attribute merges table cells vertically across rows?",
+                sampleHtml: `
+                    <div class="sample-mockup-box">
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Merged Rows</div>
+                        <div class="sample-mockup-body">
+                            <table class="sample-tt" style="max-width:300px;">
+                                <tr>
+                                    <td rowspan="2" style="background:#FEF08A; font-weight:800; text-align:center;">Morning<br>(Merged Rows)</td>
+                                    <td>Wake up &amp; Yoga</td>
+                                </tr>
+                                <tr>
+                                    <td>Breakfast</td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                `,
+                choices: [
+                    "rowspan",
+                    "colspan",
+                    "rowmerge",
+                    "cellspan"
+                ],
+                correctIdx: 0,
+                explanation: 'The rowspan attribute (e.g., rowspan="2") merges a cell vertically across multiple rows, while colspan merges columns horizontally.'
+            },
+
+            // --- Q10: ITALIC TEXT TAG WITH SAMPLE SENTENCE (MULTIPLE CHOICE - NO TIMER) ---
+            {
+                type: "mcq",
+                promptHtml: `Question 10: Look at the sentence below where one word is slanted. Which HTML tag turns part of a text into <em>italic</em>?`,
+                plainPrompt: "Question 10: Which HTML tag turns part of a text into italic?",
+                sampleHtml: `
+                    <div class="sample-mockup-box">
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Output</div>
+                        <div class="sample-mockup-body" style="font-size:15px;">
+                            Learning HTML and CSS is <i style="color:#0284C7; font-weight:600;">super</i> fun!
+                        </div>
+                    </div>
+                `,
+                choices: [
+                    "<i>",
+                    "<b>",
+                    "<u>",
+                    "<p>"
+                ],
+                correctIdx: 0,
+                explanation: "The <i>...</i> tag displays text in italics, whereas <b> makes text bold, <u> underlines text, and <p> creates a paragraph."
+            }
+        ];
+
+        let activeIndex = 0;
+        let runningScore = 0;
+        let l1Points = 0;
+        let l2Points = 0;
+
+        let clockIntervalRef = null;
+        let secondsRemaining = 60;
+        let phaseLocked = false;
+        let userResponsesLog = [];
+        let activeQuestionState = {};
+
+        // DOM references
+        const viewHome = document.getElementById("view-home");
+        const viewArena = document.getElementById("view-arena");
+        const viewReport = document.getElementById("view-report");
+
+        const hudIndexTracker = document.getElementById("hud-index-tracker");
+        const hudScoreTracker = document.getElementById("hud-score-tracker");
+        const arenaTimerContainer = document.getElementById("arena-timer-container");
+        const arenaTimerFill = document.getElementById("arena-timer-fill");
+        const arenaTimerText = document.getElementById("arena-timer-text");
+
+        const arenaLevelHeader = document.getElementById("arena-level-header");
+        const arenaQuestionText = document.getElementById("arena-question-text");
+        const arenaSamplePreview = document.getElementById("arena-sample-preview");
+        const arenaWorkspace = document.getElementById("arena-interactive-workspace");
+
+        const arenaExplanationDrawer = document.getElementById("arena-explanation-drawer");
+        const explanationBodyText = document.getElementById("explanation-body-text");
+        const btnResetBoard = document.getElementById("btn-reset-board");
+        const btnSubmitAnswer = document.getElementById("btn-submit-answer");
+        const btnNextStep = document.getElementById("btn-next-step");
+
+        // --- UTILITY: SHUFFLE ARRAY ---
+        function shuffledCopy(arr) {
+            const copy = [...arr];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy;
+        }
+
+        // --- FLOATING CANDY SPIRALS ANIMATION ---
+        const spiralCanvas = document.getElementById("spiralCanvas");
+        const spiralCtx = spiralCanvas.getContext("2d");
+        let spiralItems = [];
+
+        function resizeSpiralCanvas() {
+            spiralCanvas.width = window.innerWidth;
+            spiralCanvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeSpiralCanvas);
+        resizeSpiralCanvas();
+
+        const candyColors = ["#38BDF8", "#818CF8", "#F472B6", "#FBBF24", "#34D399"];
+        for (let i = 0; i < 24; i++) {
+            spiralItems.push({
+                x: Math.random() * spiralCanvas.width,
+                y: Math.random() * spiralCanvas.height,
+                radius: Math.random() * 12 + 10,
+                speedY: Math.random() * 0.6 + 0.3,
+                rot: Math.random() * Math.PI * 2,
+                rotSpeed: (Math.random() * 0.04) - 0.02,
+                color: candyColors[i % candyColors.length]
+            });
+        }
+
+        function drawFloatingSpirals() {
+            spiralCtx.clearRect(0, 0, spiralCanvas.width, spiralCanvas.height);
+            spiralItems.forEach(sp => {
+                sp.y -= sp.speedY;
+                sp.rot += sp.rotSpeed;
+                if (sp.y < -30) {
+                    sp.y = spiralCanvas.height + 30;
+                    sp.x = Math.random() * spiralCanvas.width;
+                }
+                spiralCtx.save();
+                spiralCtx.translate(sp.x, sp.y);
+                spiralCtx.rotate(sp.rot);
+                spiralCtx.strokeStyle = sp.color;
+                spiralCtx.lineWidth = 2.5;
+                spiralCtx.beginPath();
+                for (let a = 0; a < Math.PI * 3.5; a += 0.2) {
+                    let r = (a / (Math.PI * 3.5)) * sp.radius;
+                    let px = r * Math.cos(a);
+                    let py = r * Math.sin(a);
+                    if (a === 0) spiralCtx.moveTo(px, py);
+                    else spiralCtx.lineTo(px, py);
+                }
+                spiralCtx.stroke();
+                spiralCtx.restore();
+            });
+            requestAnimationFrame(drawFloatingSpirals);
+        }
+        drawFloatingSpirals();
+
+        // --- VIEW SWITCHER ---
+        function switchGameView(targetPanel) {
+            viewHome.classList.remove("active");
+            viewArena.classList.remove("active");
+            viewReport.classList.remove("active");
+            targetPanel.classList.add("active");
+        }
+
+        // --- INITIALIZE QUIZ ---
+        function initializeQuizArena() {
+            activeIndex = 0;
+            runningScore = 0;
+            l1Points = 0;
+            l2Points = 0;
+            userResponsesLog = [];
+            hudScoreTracker.innerText = "Score: 0";
+            switchGameView(viewArena);
+            displayActiveChallengeCard();
+        }
+
+        // --- RENDER CURRENT QUESTION ---
+        function displayActiveChallengeCard() {
+            phaseLocked = false;
+            clearInterval(clockIntervalRef);
+
+            arenaExplanationDrawer.style.display = "none";
+            btnNextStep.style.display = "none";
+            btnSubmitAnswer.style.display = "none";
+            btnResetBoard.style.display = "none";
+            arenaWorkspace.innerHTML = "";
+            arenaSamplePreview.innerHTML = "";
+
+            const qObj = fullQuizChallengesRepo[activeIndex];
+            hudIndexTracker.innerText = `Question ${activeIndex + 1}/10`;
+            arenaQuestionText.innerHTML = qObj.promptHtml;
+
+            if (activeIndex < 5) {
+                arenaLevelHeader.innerText = "Part 1: Attributes, Styling & Layouts";
+            } else {
+                arenaLevelHeader.innerText = "Part 2: Tables, Properties & Formatting";
+            }
+
+            if (qObj.sampleHtml) {
+                arenaSamplePreview.innerHTML = qObj.sampleHtml;
+            }
+
+            if (qObj.type === "buckets") {
+                renderBucketsQuestion(qObj);
+                btnResetBoard.style.display = "inline-block";
+                btnSubmitAnswer.style.display = "inline-block";
+            } else if (qObj.type === "styled_image") {
+                renderStyledImageQuestion(qObj);
+                btnResetBoard.style.display = "inline-block";
+                btnSubmitAnswer.style.display = "inline-block";
+            } else if (qObj.type === "rainbow_page") {
+                renderRainbowPageQuestion(qObj);
+                btnResetBoard.style.display = "inline-block";
+                btnSubmitAnswer.style.display = "inline-block";
+            } else if (qObj.type === "mammals_list") {
+                renderMammalsListQuestion(qObj);
+                btnResetBoard.style.display = "inline-block";
+                btnSubmitAnswer.style.display = "inline-block";
+            } else if (qObj.type === "my_school") {
+                renderMySchoolQuestion(qObj);
+                btnResetBoard.style.display = "inline-block";
+                btnSubmitAnswer.style.display = "inline-block";
+            } else if (qObj.type === "timetable") {
+                renderTimetableQuestion(qObj);
+                btnResetBoard.style.display = "inline-block";
+                btnSubmitAnswer.style.display = "inline-block";
+            } else if (qObj.type === "mcq") {
+                renderMcqQuestion(qObj);
+            }
+
+            // Timer for Q1–Q7 (no timer for Q8, Q9, Q10)
+            if (activeIndex < 7) {
+                arenaTimerContainer.style.display = "block";
+                triggerCountdownClock();
+            } else {
+                arenaTimerContainer.style.display = "none";
+            }
+        }
+
+        function triggerCountdownClock() {
+            clearInterval(clockIntervalRef);
+            const totalTime = 60;
+            secondsRemaining = totalTime;
+            arenaTimerFill.style.width = "100%";
+            arenaTimerText.innerText = `${totalTime}s`;
+
+            clockIntervalRef = setInterval(() => {
+                secondsRemaining -= 0.1;
+                let pct = (secondsRemaining / totalTime) * 100;
+                arenaTimerFill.style.width = `${Math.max(0, pct)}%`;
+                arenaTimerText.innerText = `${Math.ceil(secondsRemaining)}s`;
+
+                if (secondsRemaining <= 0) {
+                    clearInterval(clockIntervalRef);
+                    if (!phaseLocked) {
+                        evaluateCurrentInteractive(true);
+                    }
+                }
+            }, 100);
+        }
+
+        // ==========================================
+        // 1. TWO-BUCKET SORTING (Q1 & Q7)
+        // ==========================================
+        function renderBucketsQuestion(qObj) {
+            const shuffledItems = shuffledCopy(qObj.items);
+            const placements = {};
+            qObj.items.forEach(item => { placements[item.id] = "pool"; });
+            activeQuestionState = { placements };
+
+            const poolDiv = document.createElement("div");
+            poolDiv.className = "token-pool";
+            poolDiv.id = "bucket-pool-zone";
+
+            shuffledItems.forEach(item => {
+                const chip = document.createElement("div");
+                chip.className = "drag-chip";
+                chip.id = `chip-${item.id}`;
+                chip.innerText = item.label;
+                chip.draggable = true;
+
+                chip.addEventListener("dragstart", e => {
+                    e.dataTransfer.setData("text/plain", JSON.stringify({ itemId: item.id }));
+                });
+
+                chip.addEventListener("click", () => {
+                    if (phaseLocked) return;
+                    const currentZone = activeQuestionState.placements[item.id];
+                    const nextZone = currentZone === "pool"
+                        ? qObj.bucketA.id
+                        : (currentZone === qObj.bucketA.id ? qObj.bucketB.id : "pool");
+                    moveBucketChip(item.id, nextZone);
+                });
+
+                poolDiv.appendChild(chip);
+            });
+
+            const bucketsGrid = document.createElement("div");
+            bucketsGrid.className = "buckets-grid";
+
+            [qObj.bucketA, qObj.bucketB].forEach(bkt => {
+                const bucketEl = document.createElement("div");
+                bucketEl.className = "drop-bucket";
+                bucketEl.innerHTML = `
+                    <div class="bucket-header"><span class="${bkt.colorClass}">${bkt.title}</span></div>
+                    <div class="bucket-items" id="bucket-zone-${bkt.id}"></div>
+                `;
+
+                bucketEl.addEventListener("dragover", e => {
+                    e.preventDefault();
+                    if (!phaseLocked) bucketEl.classList.add("drag-over");
+                });
+                bucketEl.addEventListener("dragleave", () => bucketEl.classList.remove("drag-over"));
+                bucketEl.addEventListener("drop", e => {
+                    e.preventDefault();
+                    bucketEl.classList.remove("drag-over");
+                    if (phaseLocked) return;
+                    try {
+                        const payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+                        if (payload.itemId) moveBucketChip(payload.itemId, bkt.id);
+                    } catch (err) {}
+                });
+
+                bucketsGrid.appendChild(bucketEl);
+            });
+
+            poolDiv.addEventListener("dragover", e => e.preventDefault());
+            poolDiv.addEventListener("drop", e => {
+                e.preventDefault();
+                if (phaseLocked) return;
+                try {
+                    const payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+                    if (payload.itemId) moveBucketChip(payload.itemId, "pool");
+                } catch (err) {}
+            });
+
+            arenaWorkspace.appendChild(poolDiv);
+            arenaWorkspace.appendChild(bucketsGrid);
+        }
+
+        function moveBucketChip(itemId, targetZoneId) {
+            const chip = document.getElementById(`chip-${itemId}`);
+            if (!chip) return;
+            activeQuestionState.placements[itemId] = targetZoneId;
+            if (targetZoneId === "pool") {
+                document.getElementById("bucket-pool-zone").appendChild(chip);
+            } else {
+                document.getElementById(`bucket-zone-${targetZoneId}`).appendChild(chip);
+            }
+        }
+
+        // ==========================================
+        // 2. STYLED IMAGE WITH DASHED RED BORDER (Q2)
+        // ==========================================
+        function renderStyledImageQuestion(qObj) {
+            const tokens = shuffledCopy(qObj.tokens);
+            activeQuestionState = { slots: new Array(qObj.expectedSlots.length).fill(null) };
+
+            const poolDiv = document.createElement("div");
+            poolDiv.className = "token-pool";
+            tokens.forEach((tok, idx) => {
+                poolDiv.appendChild(createDraggableTokenChip(tok, `q2-tok-${idx}`));
+            });
+
+            const builderBox = document.createElement("div");
+            builderBox.className = "code-builder-box";
+            builderBox.innerHTML = `
+                <div>&lt;img src="nature.jpg" style="</div>
+                <div style="padding-left: 24px;">${makeSlotHtml(0, "property 1")}: 160px;</div>
+                <div style="padding-left: 24px;">${makeSlotHtml(1, "property 2")}: 100px;</div>
+                <div style="padding-left: 24px;">${makeSlotHtml(2, "property 3")}: 2px dashed red;</div>
+                <div>"&gt;</div>
+            `;
+
+            arenaWorkspace.appendChild(poolDiv);
+            arenaWorkspace.appendChild(builderBox);
+            bindSlotEvents(builderBox);
+        }
+
+        // ==========================================
+        // 3. COLORS OF THE RAINBOW PAGE (Q3 - PAIRED TAGS)
+        // ==========================================
+        function renderRainbowPageQuestion(qObj) {
+            const shuffledBlocks = shuffledCopy(qObj.blocks);
+            activeQuestionState = {
+                slots: new Array(4).fill(null)
+            };
+
+            const poolDiv = document.createElement("div");
+            poolDiv.className = "token-pool";
+            shuffledBlocks.forEach(blk => {
+                const chip = document.createElement("div");
+                chip.className = "drag-chip";
+                chip.style.display = "flex";
+                chip.style.flexDirection = "column";
+                chip.style.alignItems = "flex-start";
+                chip.style.gap = "2px";
+                chip.innerHTML = `<span>${escapeHtml(blk.open)}</span><span style="opacity:0.75;">${escapeHtml(blk.close)}</span>`;
+                chip.draggable = true;
+                chip.addEventListener("dragstart", e => {
+                    e.dataTransfer.setData("text/plain", JSON.stringify({ blockId: blk.id }));
+                });
+                chip.addEventListener("click", () => {
+                    if (phaseLocked) return;
+                    const emptyIdx = activeQuestionState.slots.findIndex(v => v === null);
+                    if (emptyIdx !== -1) {
+                        placePairedBlockInSlot(emptyIdx, blk.id, qObj);
+                    }
+                });
+                poolDiv.appendChild(chip);
+            });
+
+            const builderBox = document.createElement("div");
+            builderBox.className = "code-builder-box";
+            builderBox.innerHTML = `
+                <div style="font-size:12px; color:#94A3B8; margin-bottom:8px;">Drop the paired tags into the nested containers:</div>
+                <div id="q3-nest-0" class="paired-block-wrapper" style="border-style:dashed; border-color:#38BDF8;">
+                    <div id="q3-slot-0" class="code-slot" data-slot="0" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 1. Outer Document Tag ]</div>
+                    <div style="padding-left: 22px; display:flex; flex-direction:column; gap:6px;">
+                        <div id="q3-nest-1" class="paired-block-wrapper" style="border-style:dashed; border-color:#38BDF8; margin:0;">
+                            <div id="q3-slot-1" class="code-slot" data-slot="1" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 2. Header Section Tag ]</div>
+                            <div style="padding-left: 22px;">
+                                <div id="q3-nest-2" class="paired-block-wrapper" style="border-style:dashed; border-color:#38BDF8; margin:0;">
+                                    <div id="q3-slot-2" class="code-slot" data-slot="2" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 3. Rainbow Title Tag ]</div>
+                                    <div id="q3-close-2" class="paired-tag-line" style="display:none;"></div>
+                                </div>
+                            </div>
+                            <div id="q3-close-1" class="paired-tag-line" style="display:none;"></div>
+                        </div>
+                        <div id="q3-nest-3" class="paired-block-wrapper" style="border-style:dashed; border-color:#38BDF8; margin:0;">
+                            <div id="q3-slot-3" class="code-slot" data-slot="3" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 4. Orange Body Tag ]</div>
+                            <div id="q3-inner-3" class="paired-inner-placeholder" style="display:none;"></div>
+                            <div id="q3-close-3" class="paired-tag-line" style="display:none;"></div>
+                        </div>
+                    </div>
+                    <div id="q3-close-0" class="paired-tag-line" style="display:none;"></div>
+                </div>
+            `;
+
+            arenaWorkspace.appendChild(poolDiv);
+            arenaWorkspace.appendChild(builderBox);
+
+            for (let s = 0; s < 4; s++) {
+                const slotEl = document.getElementById(`q3-slot-${s}`);
+                const nestEl = document.getElementById(`q3-nest-${s}`);
+
+                [slotEl, nestEl].forEach(dropTarget => {
+                    dropTarget.addEventListener("dragover", e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        if (!phaseLocked) nestEl.classList.add("drag-over");
+                    });
+                    dropTarget.addEventListener("dragleave", e => {
+                        e.stopPropagation();
+                        nestEl.classList.remove("drag-over");
+                    });
+                    dropTarget.addEventListener("drop", e => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        nestEl.classList.remove("drag-over");
+                        if (phaseLocked) return;
+                        try {
+                            const payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+                            if (payload.blockId) placePairedBlockInSlot(s, payload.blockId, qObj);
+                        } catch (err) {}
+                    });
+                });
+
+                slotEl.addEventListener("click", e => {
+                    e.stopPropagation();
+                    if (phaseLocked) return;
+                    if (activeQuestionState.slots[s] !== null) {
+                        clearPairedBlockSlot(s);
+                    }
+                });
+            }
+        }
+
+        function placePairedBlockInSlot(slotIdx, blockId, qObj) {
+            const blk = qObj.blocks.find(b => b.id === blockId);
+            if (!blk) return;
+            activeQuestionState.slots[slotIdx] = blockId;
+
+            const nestEl = document.getElementById(`q3-nest-${slotIdx}`);
+            const slotEl = document.getElementById(`q3-slot-${slotIdx}`);
+            const closeEl = document.getElementById(`q3-close-${slotIdx}`);
+            const inner3El = document.getElementById("q3-inner-3");
+
+            nestEl.style.borderStyle = "solid";
+            slotEl.classList.add("filled");
+            slotEl.style.background = "transparent";
+            slotEl.style.border = "none";
+            slotEl.style.padding = "0";
+            slotEl.style.minHeight = "auto";
+            slotEl.style.color = "#BAE6FD";
+            slotEl.innerText = blk.open;
+
+            if (slotIdx === 3 && inner3El) {
+                if (blk.innerHint) {
+                    inner3El.style.display = "block";
+                    inner3El.innerText = blk.innerHint;
+                } else {
+                    inner3El.style.display = "none";
+                }
+            }
+
+            if (closeEl) {
+                closeEl.style.display = "block";
+                closeEl.innerText = blk.close;
+            }
+        }
+
+        function clearPairedBlockSlot(slotIdx) {
+            const labels = [
+                "[ 1. Outer Document Tag ]",
+                "[ 2. Header Section Tag ]",
+                "[ 3. Rainbow Title Tag ]",
+                "[ 4. Orange Body Tag ]"
+            ];
+            activeQuestionState.slots[slotIdx] = null;
+
+            const nestEl = document.getElementById(`q3-nest-${slotIdx}`);
+            const slotEl = document.getElementById(`q3-slot-${slotIdx}`);
+            const closeEl = document.getElementById(`q3-close-${slotIdx}`);
+            const inner3El = document.getElementById("q3-inner-3");
+
+            nestEl.style.borderStyle = "dashed";
+            slotEl.className = "code-slot";
+            slotEl.style.cssText = "display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;";
+            slotEl.innerText = labels[slotIdx];
+
+            if (slotIdx === 3 && inner3El) {
+                inner3El.style.display = "none";
+                inner3El.innerText = "";
+            }
+            if (closeEl) {
+                closeEl.style.display = "none";
+                closeEl.innerText = "";
+            }
+        }
+
+        // ==========================================
+        // 4. ORDERED LIST OF MAMMALS - ROMAN I, II, III (Q4)
+        // ==========================================
+        function renderMammalsListQuestion(qObj) {
+            const tokens = shuffledCopy(qObj.tokens);
+            activeQuestionState = { slots: new Array(qObj.expectedSlots.length).fill(null) };
+
+            const grid = document.createElement("div");
+            grid.className = "split-sample-grid";
+
+            const sampleCard = document.createElement("div");
+            sampleCard.className = "side-panel-card";
+            sampleCard.innerHTML = `
+                <div class="side-panel-title">Sample Output</div>
+                <div style="background:#FFFFFF; border:2px solid var(--border-dark); border-radius:10px; padding:12px 18px;">
+                    <div style="font-weight:800; margin-bottom:4px; color:#0F172A;">Mammals</div>
+                    <ol type="I" style="padding-left:24px; font-weight:600; line-height:1.8;">
+                        <li>Dolphin</li>
+                        <li>Elephant</li>
+                        <li>Tiger</li>
+                    </ol>
+                </div>
+            `;
+
+            const rightCol = document.createElement("div");
+            const poolDiv = document.createElement("div");
+            poolDiv.className = "token-pool";
+            tokens.forEach((tok, idx) => {
+                poolDiv.appendChild(createDraggableTokenChip(tok, `q4-tok-${idx}`));
+            });
+
+            const builderBox = document.createElement("div");
+            builderBox.className = "code-builder-box";
+            builderBox.innerHTML = `
+                <div>${makeSlotHtml(0, "open list")} ${makeSlotHtml(1, "roman type")}</div>
+                <div style="padding-left:24px;">${makeSlotHtml(2, "mammal 1")}</div>
+                <div style="padding-left:24px;">${makeSlotHtml(3, "mammal 2")}</div>
+                <div style="padding-left:24px;">${makeSlotHtml(4, "mammal 3")}</div>
+                <div>${makeSlotHtml(5, "close list")}</div>
+            `;
+
+            rightCol.appendChild(poolDiv);
+            rightCol.appendChild(builderBox);
+
+            grid.appendChild(sampleCard);
+            grid.appendChild(rightCol);
+            arenaWorkspace.appendChild(grid);
+            bindSlotEvents(builderBox);
+        }
+
+        // ==========================================
+        // 5. MY SCHOOL PARAGRAPH & HEADING (Q5)
+        // ==========================================
+        function renderMySchoolQuestion(qObj) {
+            const tokens = shuffledCopy(qObj.tokens);
+            activeQuestionState = { slots: new Array(qObj.expectedSlots.length).fill(null) };
+
+            const poolDiv = document.createElement("div");
+            poolDiv.className = "token-pool";
+            tokens.forEach((tok, idx) => {
+                poolDiv.appendChild(createDraggableTokenChip(tok, `q5-tok-${idx}`));
+            });
+
+            const builderBox = document.createElement("div");
+            builderBox.className = "code-builder-box";
+            builderBox.innerHTML = `
+                <div>&lt;div style="text-align: center; font-weight: bold;"&gt;</div>
+                <div style="padding-left: 20px;">${makeSlotHtml(0, "tag 1")}My School${makeSlotHtml(1, "tag 2")}</div>
+                <div>&lt;/div&gt;</div>
+                <div style="margin-top: 6px;">${makeSlotHtml(2, "tag 3")} style="color: ${makeSlotHtml(3, "color")};"&gt;</div>
+                <div style="padding-left: 20px; color: #94A3B8; font-size: 12.5px;">My school has a big library and a sunny playground...</div>
+                <div>${makeSlotHtml(4, "tag 4")}</div>
+            `;
+
+            arenaWorkspace.appendChild(poolDiv);
+            arenaWorkspace.appendChild(builderBox);
+            bindSlotEvents(builderBox);
+        }
+
+        // ==========================================
+        // 6. MY TIME TABLE (VERTICAL LINE-BY-LINE TABLE BUILDER)
+        // ==========================================
+        function renderTimetableQuestion(qObj) {
+            const tokens = shuffledCopy(qObj.tokens);
+            activeQuestionState = { slots: new Array(qObj.expectedSlots.length).fill(null) };
+
+            const grid = document.createElement("div");
+            grid.className = "split-sample-grid";
+
+            const sampleCard = document.createElement("div");
+            sampleCard.className = "side-panel-card";
+            sampleCard.innerHTML = `
+                <div class="side-panel-title">Sample Output</div>
+                <div style="background:#FFFFFF; border:2px solid var(--border-dark); border-radius:10px; padding:10px;">
+                    <div style="font-weight:800; text-align:center; margin-bottom:6px; font-size:14px;">My Time Table</div>
+                    <table class="sample-tt">
+                        <tr>
+                            <th>Time</th>
+                            <th>Activity</th>
+                        </tr>
+                        <tr>
+                            <td>6:30 to 7:30 a.m.</td>
+                            <td>Wake up and yoga</td>
+                        </tr>
+                        <tr>
+                            <td>9:00 a.m. to 5:00 p.m.</td>
+                            <td>In school</td>
+                        </tr>
+                        <tr>
+                            <td>6:00 p.m. to 9:00 p.m.</td>
+                            <td>Home study and homework</td>
+                        </tr>
+                    </table>
+                </div>
+            `;
+
+            const rightCol = document.createElement("div");
+            const poolDiv = document.createElement("div");
+            poolDiv.className = "token-pool";
+            tokens.forEach((tok, idx) => {
+                poolDiv.appendChild(createDraggableTokenChip(tok, `q6-tok-${idx}`));
+            });
+
+            const builderBox = document.createElement("div");
+            builderBox.className = "code-builder-box";
+            builderBox.style.fontSize = "13px";
+            builderBox.style.lineHeight = "1.75";
+            builderBox.innerHTML = `
+                <div style="color:#F8FAFC; font-weight:bold;">&lt;h3&gt;My Time Table&lt;/h3&gt;</div>
+                <div>${makeSlotHtml(0, "tag 1")} border="1"&gt;</div>
+
+                <!-- Header Row (Highlighted in Sky Blue) -->
+                <div style="margin-left:16px; margin-top:6px; padding:6px 10px; border-left:3px solid #38BDF8; background:rgba(56, 189, 248, 0.12); border-radius:0 8px 8px 0; color:#7DD3FC;">
+                    <div>${makeSlotHtml(1, "tag 2")}</div>
+                    <div style="padding-left:20px;">${makeSlotHtml(2, "tag 3")}Time${makeSlotHtml(3, "tag 4")}</div>
+                    <div style="padding-left:20px;">&lt;th&gt;Activity&lt;/th&gt;</div>
+                    <div>&lt;/tr&gt;</div>
+                </div>
+
+                <!-- Data Row 1 (Highlighted in Mint Green) -->
+                <div style="margin-left:16px; margin-top:6px; padding:6px 10px; border-left:3px solid #4ADE80; background:rgba(74, 222, 128, 0.10); border-radius:0 8px 8px 0; color:#86EFAC;">
+                    <div>&lt;tr&gt;</div>
+                    <div style="padding-left:20px;">${makeSlotHtml(4, "tag 5")}6:30 to 7:30 a.m.${makeSlotHtml(5, "tag 6")}</div>
+                    <div style="padding-left:20px;">&lt;td&gt;Wake up and yoga&lt;/td&gt;</div>
+                    <div>${makeSlotHtml(6, "tag 7")}</div>
+                </div>
+
+                <!-- Data Row 2 (Highlighted in Warm Amber) -->
+                <div style="margin-left:16px; margin-top:6px; padding:6px 10px; border-left:3px solid #FBBF24; background:rgba(251, 191, 36, 0.10); border-radius:0 8px 8px 0; color:#FDE68A;">
+                    <div>&lt;tr&gt;</div>
+                    <div style="padding-left:20px;">&lt;td&gt;9:00 a.m. to 5:00 p.m.&lt;/td&gt;</div>
+                    <div style="padding-left:20px;">&lt;td&gt;In school&lt;/td&gt;</div>
+                    <div>&lt;/tr&gt;</div>
+                </div>
+
+                <!-- Data Row 3 (Highlighted in Soft Pink) -->
+                <div style="margin-left:16px; margin-top:6px; margin-bottom:6px; padding:6px 10px; border-left:3px solid #F472B6; background:rgba(244, 114, 182, 0.10); border-radius:0 8px 8px 0; color:#FBCFE8;">
+                    <div>&lt;tr&gt;</div>
+                    <div style="padding-left:20px;">&lt;td&gt;6:00 p.m. to 9:00 p.m.&lt;/td&gt;</div>
+                    <div style="padding-left:20px;">&lt;td&gt;Home study and homework&lt;/td&gt;</div>
+                    <div>&lt;/tr&gt;</div>
+                </div>
+
+                <div>${makeSlotHtml(7, "tag 8")}</div>
+            `;
+
+            rightCol.appendChild(poolDiv);
+            rightCol.appendChild(builderBox);
+
+            grid.appendChild(sampleCard);
+            grid.appendChild(rightCol);
+            arenaWorkspace.appendChild(grid);
+            bindSlotEvents(builderBox);
+        }
+
+        // ==========================================
+        // 8-10. MULTIPLE CHOICE (Q8, Q9, Q10)
+        // ==========================================
+        function renderMcqQuestion(qObj) {
+            const indexedChoices = qObj.choices.map((text, idx) => ({
+                text,
+                isCorrect: idx === qObj.correctIdx
+            }));
+            const shuffled = shuffledCopy(indexedChoices);
+            activeQuestionState = { choices: shuffled };
+
+            const gridDiv = document.createElement("div");
+            gridDiv.className = "choices-stack-grid";
+
+            shuffled.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.className = "choice-item-btn";
+                btn.innerText = opt.text;
+                btn.onclick = () => handleMcqSelection(idx, btn);
+                gridDiv.appendChild(btn);
+            });
+
+            arenaWorkspace.appendChild(gridDiv);
+        }
+
+        function handleMcqSelection(selectedIdx, btnElement) {
+            if (phaseLocked) return;
+            phaseLocked = true;
+            clearInterval(clockIntervalRef);
+
+            const qObj = fullQuizChallengesRepo[activeIndex];
+            const choices = activeQuestionState.choices;
+            const isCorrect = choices[selectedIdx].isCorrect;
+            const correctChoiceObj = choices.find(c => c.isCorrect);
+
+            const allBtns = arenaWorkspace.querySelectorAll(".choice-item-btn");
+            if (isCorrect) {
+                btnElement.classList.add("flash-green");
+                runningScore++;
+                tallyCategoryPerformanceMetrics();
+                hudScoreTracker.innerText = `Score: ${runningScore}`;
+            } else {
+                btnElement.classList.add("flash-red");
+                choices.forEach((c, i) => {
+                    if (c.isCorrect) allBtns[i].classList.add("flash-green");
+                });
+            }
+
+            userResponsesLog.push({
+                index: activeIndex + 1,
+                prompt: qObj.plainPrompt,
+                userChoiceText: choices[selectedIdx].text,
+                correctChoiceText: correctChoiceObj.text,
+                isCorrect: isCorrect,
+                explanation: qObj.explanation
+            });
+
+            displayExplanationDrawer(qObj.explanation);
+        }
+
+        // --- SHARED SLOT & TOKEN HELPERS ---
+        function createDraggableTokenChip(textStr, idStr) {
+            const chip = document.createElement("div");
+            chip.className = "drag-chip";
+            chip.id = idStr;
+            chip.innerText = textStr;
+            chip.draggable = true;
+            chip.addEventListener("dragstart", e => {
+                e.dataTransfer.setData("text/plain", JSON.stringify({ text: textStr }));
+            });
+            chip.addEventListener("click", () => {
+                if (phaseLocked) return;
+                const emptyIdx = activeQuestionState.slots.findIndex(v => v === null);
+                if (emptyIdx !== -1) {
+                    fillSlot(emptyIdx, textStr);
+                }
+            });
+            return chip;
+        }
+
+        function makeSlotHtml(slotIndex, placeholderText) {
+            return `<span class="code-slot" data-slot="${slotIndex}" data-placeholder="${placeholderText}">[ ${placeholderText} ]</span>`;
+        }
+
+        function bindSlotEvents(container) {
+            const slots = container.querySelectorAll(".code-slot");
+            slots.forEach(slotEl => {
+                const sIdx = parseInt(slotEl.dataset.slot, 10);
+                slotEl.addEventListener("dragover", e => {
+                    e.preventDefault();
+                    if (!phaseLocked) slotEl.classList.add("drag-over");
+                });
+                slotEl.addEventListener("dragleave", () => slotEl.classList.remove("drag-over"));
+                slotEl.addEventListener("drop", e => {
+                    e.preventDefault();
+                    slotEl.classList.remove("drag-over");
+                    if (phaseLocked) return;
+                    try {
+                        const payload = JSON.parse(e.dataTransfer.getData("text/plain"));
+                        if (payload.text !== undefined) fillSlot(sIdx, payload.text);
+                    } catch (err) {}
+                });
+                slotEl.addEventListener("click", () => {
+                    if (phaseLocked) return;
+                    if (activeQuestionState.slots[sIdx] !== null) {
+                        clearSlot(sIdx);
+                    }
+                });
+            });
+        }
+
+        function fillSlot(slotIdx, textStr) {
+            activeQuestionState.slots[slotIdx] = textStr;
+            const slotEl = arenaWorkspace.querySelector(`.code-slot[data-slot="${slotIdx}"]`);
+            if (slotEl) {
+                slotEl.innerText = textStr;
+                slotEl.classList.add("filled");
+            }
+        }
+
+        function clearSlot(slotIdx) {
+            activeQuestionState.slots[slotIdx] = null;
+            const slotEl = arenaWorkspace.querySelector(`.code-slot[data-slot="${slotIdx}"]`);
+            if (slotEl) {
+                slotEl.innerText = `[ ${slotEl.dataset.placeholder} ]`;
+                slotEl.classList.remove("filled");
+            }
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        // --- EVALUATE INTERACTIVE QUESTIONS (Q1–Q7) ---
+        function evaluateCurrentInteractive(isTimeout = false) {
+            if (phaseLocked) return;
+            phaseLocked = true;
+            clearInterval(clockIntervalRef);
+
+            btnSubmitAnswer.style.display = "none";
+            btnResetBoard.style.display = "none";
+
+            const qObj = fullQuizChallengesRepo[activeIndex];
+            let isAllCorrect = false;
+            let userSummary = "";
+            let correctSummary = "";
+            let finalExplanation = qObj.explanation;
+
+            if (qObj.type === "buckets") {
+                let correctCount = 0;
+                const placedSummary = [];
+
+                qObj.items.forEach(item => {
+                    const placedZone = activeQuestionState.placements[item.id];
+                    const chip = document.getElementById(`chip-${item.id}`);
+                    if (placedZone === item.target) {
+                        correctCount++;
+                        if (chip) chip.classList.add("chip-correct");
+                    } else if (placedZone !== "pool") {
+                        if (chip) chip.classList.add("chip-wrong");
+                    }
+                    if (placedZone !== "pool") {
+                        const bucketTitle = placedZone === qObj.bucketA.id ? qObj.bucketA.title : qObj.bucketB.title;
+                        placedSummary.push(`${item.label} -> ${bucketTitle}`);
+                    }
+                });
+
+                isAllCorrect = (correctCount === qObj.items.length);
+                userSummary = isTimeout && placedSummary.length === 0
+                    ? "Time ran out (No response)"
+                    : (placedSummary.length ? placedSummary.join(", ") : "No items placed");
+                correctSummary = qObj.items.map(i => `${i.label} -> ${i.target === qObj.bucketA.id ? qObj.bucketA.title : qObj.bucketB.title}`).join(", ");
+
+            } else if (qObj.type === "styled_image") {
+                const s0 = activeQuestionState.slots[0];
+                const s1 = activeQuestionState.slots[1];
+                const s2 = activeQuestionState.slots[2];
+
+                const dimSet = new Set(["width", "height"]);
+                const s0Ok = dimSet.has(s0);
+                const s1Ok = dimSet.has(s1) && s1 !== s0;
+                const s2Ok = (s2 === "border");
+
+                const checks = [s0Ok, s1Ok, s2Ok];
+                checks.forEach((ok, idx) => {
+                    const slotEl = arenaWorkspace.querySelector(`.code-slot[data-slot="${idx}"]`);
+                    if (slotEl) slotEl.classList.add(ok ? "slot-correct" : "slot-wrong");
+                });
+
+                isAllCorrect = checks.every(Boolean);
+                userSummary = isTimeout && activeQuestionState.slots.every(s => s === null)
+                    ? "Time ran out (No response)"
+                    : activeQuestionState.slots.map(s => s || "[blank]").join(", ");
+                correctSummary = "width, height, border";
+
+            } else if (qObj.type === "rainbow_page") {
+                let correctSlots = 0;
+                for (let s = 0; s < 4; s++) {
+                    const chosenBlockId = activeQuestionState.slots[s];
+                    const chosenBlock = qObj.blocks.find(b => b.id === chosenBlockId);
+                    const nestEl = document.getElementById(`q3-nest-${s}`);
+                    if (chosenBlock && chosenBlock.targetSlot === s) {
+                        correctSlots++;
+                        if (nestEl) nestEl.classList.add("slot-correct");
+                    } else {
+                        if (nestEl) nestEl.classList.add("slot-wrong");
+                    }
+                }
+
+                isAllCorrect = (correctSlots === 4);
+                userSummary = isTimeout && activeQuestionState.slots.every(s => s === null)
+                    ? "Time ran out (No response)"
+                    : activeQuestionState.slots.map(id => {
+                        const b = qObj.blocks.find(x => x.id === id);
+                        return b ? `${b.open}...${b.close}` : "[blank]";
+                    }).join(" > ");
+                correctSummary = '<html>...</html> > <head>...</head> > <title>Colors of the Rainbow</title> > <body bgcolor="orange">...</body>';
+
+            } else if (qObj.type === "mammals_list" || qObj.type === "my_school" || qObj.type === "timetable") {
+                let correctSlots = 0;
+                qObj.expectedSlots.forEach((expectedVal, idx) => {
+                    const userVal = activeQuestionState.slots[idx];
+                    const slotEl = arenaWorkspace.querySelector(`.code-slot[data-slot="${idx}"]`);
+                    if (userVal === expectedVal) {
+                        correctSlots++;
+                        if (slotEl) slotEl.classList.add("slot-correct");
+                    } else {
+                        if (slotEl) slotEl.classList.add("slot-wrong");
+                    }
+                });
+
+                isAllCorrect = (correctSlots === qObj.expectedSlots.length);
+                userSummary = isTimeout && activeQuestionState.slots.every(s => s === null)
+                    ? "Time ran out (No response)"
+                    : activeQuestionState.slots.map(s => s || "[blank]").join(" ");
+                correctSummary = qObj.expectedSlots.join(" ");
+            }
+
+            if (isAllCorrect) {
+                runningScore++;
+                tallyCategoryPerformanceMetrics();
+                hudScoreTracker.innerText = `Score: ${runningScore}`;
+            }
+
+            userResponsesLog.push({
+                index: activeIndex + 1,
+                prompt: qObj.plainPrompt,
+                userChoiceText: userSummary,
+                correctChoiceText: correctSummary,
+                isCorrect: isAllCorrect,
+                explanation: finalExplanation
+            });
+
+            displayExplanationDrawer(finalExplanation);
+        }
+
+        function tallyCategoryPerformanceMetrics() {
+            if (activeIndex < 5) {
+                l1Points++;
+            } else {
+                l2Points++;
+            }
+        }
+
+        function displayExplanationDrawer(summaryText) {
+            explanationBodyText.innerText = summaryText;
+            arenaExplanationDrawer.style.display = "block";
+            btnNextStep.style.display = "inline-block";
+        }
+
+        function advanceToNextQuestCard() {
+            activeIndex++;
+            if (activeIndex < fullQuizChallengesRepo.length) {
+                displayActiveChallengeCard();
+            } else {
+                compileFinalReportCardSummary();
+            }
+        }
+
+        function compileFinalReportCardSummary() {
+            switchGameView(viewReport);
+            const totalQuestions = fullQuizChallengesRepo.length;
+            const wrongAnswersCount = totalQuestions - runningScore;
+
+            document.getElementById("rep-l1-score").innerText = `${l1Points} / 5`;
+            document.getElementById("rep-l2-score").innerText = `${l2Points} / 5`;
+            document.getElementById("rep-correct-count").innerText = `${runningScore} Questions`;
+            document.getElementById("rep-wrong-count").innerText = `${wrongAnswersCount} Questions`;
+            document.getElementById("rep-grand-total").innerText = `${runningScore} / ${totalQuestions}`;
+
+            const percentageVal = Math.round((runningScore / totalQuestions) * 100);
+            document.getElementById("rep-percentage").innerText = `${percentageVal}%`;
+
+            const noteElement = document.getElementById("handwritten-note-body");
+            if (runningScore >= 8) {
+                noteElement.innerText = `Fantastic work! You scored ${runningScore} out of 10 (${percentageVal}%), mastering table attributes, dashed image borders, Roman ordered lists, and text formatting like a pro. Keep coding!`;
+            } else if (runningScore >= 5) {
+                noteElement.innerText = `Great effort completing all 10 challenges! You got ${runningScore} right and ${wrongAnswersCount} to review. Check the notes below to sharpen your table tags, CSS properties, and formatting!`;
+            } else {
+                noteElement.innerText = `Good practice on your HTML & CSS revision! You got ${runningScore} right and ${wrongAnswersCount} to review. Read the explanations below and try another round to build confidence!`;
+            }
+
+            renderDetailedReviewLog("all");
+        }
+
+        // --- DETAILED LOG RENDERING ---
+        function renderDetailedReviewLog(filter) {
+            const container = document.getElementById("review-items-container");
+            container.innerHTML = "";
+
+            const filteredLogs = userResponsesLog.filter(item => {
+                if (filter === "correct") return item.isCorrect;
+                if (filter === "wrong") return !item.isCorrect;
+                return true;
+            });
+
+            if (filteredLogs.length === 0) {
+                container.innerHTML = `<div style="text-align: center; color: #64748B; padding: 16px; font-weight: 600;">No questions in this section!</div>`;
+                return;
+            }
+
+            filteredLogs.forEach(log => {
+                const itemDiv = document.createElement("div");
+                itemDiv.className = `review-item ${log.isCorrect ? 'correct' : 'wrong'}`;
+
+                const html = `
+                    <div style="font-weight: 700; margin-bottom: 4px;">
+                        <span>${log.prompt}</span>
+                        <span style="float: right;">${log.isCorrect ? 'Correct' : 'Needs Review'}</span>
+                    </div>
+                    <div style="font-size: 13px; margin-top: 6px; line-height: 1.45;">
+                        <div><strong>Your answer:</strong> <span style="color: ${log.isCorrect ? '#166534' : '#991B1B'};">${escapeHtml(log.userChoiceText)}</span></div>
+                        ${!log.isCorrect ? `<div><strong>Correct answer:</strong> <span style="color: #166534;">${escapeHtml(log.correctChoiceText)}</span></div>` : ''}
+                        <div style="color: #475569; margin-top: 4px;"><em>${escapeHtml(log.explanation)}</em></div>
+                    </div>
+                `;
+
+                itemDiv.innerHTML = html;
+                container.appendChild(itemDiv);
+            });
+        }
+
+        function filterReviewLogs(type, btnElement) {
+            const allTabs = document.querySelectorAll(".tab-btn");
+            allTabs.forEach(b => b.classList.remove("active"));
+            btnElement.classList.add("active");
+            renderDetailedReviewLog(type);
+        }
+
+        function returnToCoverSplash() {
+            switchGameView(viewHome);
+        }
+
+        // Event listeners
+        document.getElementById("btn-start-quiz").addEventListener("click", initializeQuizArena);
+        document.getElementById("btn-reset-board").addEventListener("click", () => {
+            if (!phaseLocked) displayActiveChallengeCard();
+        });
+        document.getElementById("btn-submit-answer").addEventListener("click", () => evaluateCurrentInteractive(false));
+        document.getElementById("btn-next-step").addEventListener("click", advanceToNextQuestCard);
+        document.getElementById("btn-restart-quiz").addEventListener("click", returnToCoverSplash);
+    </script>
+</body>
+</html>
