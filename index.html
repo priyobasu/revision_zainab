@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HTML & CSS Revision Quiz - Set 2</title>
+    <title>HTML & CSS Revision Quiz - Set 3</title>
     <!-- Pixel Header Font & Handwritten Note Font -->
     <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
     <style>
@@ -23,6 +23,10 @@
             padding: 0;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             user-select: none;
+        }
+
+        input[type="text"] {
+            user-select: text;
         }
 
         body {
@@ -222,6 +226,14 @@
             border: 1.5px solid #C2410C;
         }
 
+        .hl-pink {
+            color: #BE185D;
+            background: #FCE7F3;
+            padding: 2px 7px;
+            border-radius: 6px;
+            border: 1.5px solid #BE185D;
+        }
+
         /* --- SAMPLE BROWSER MOCKUP --- */
         .sample-mockup-box {
             margin-top: 12px;
@@ -280,16 +292,6 @@
             align-items: center;
         }
 
-        .token-pool.vertical-pool {
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        .token-pool.vertical-pool .drag-chip {
-            width: 100%;
-            text-align: center;
-        }
-
         .drag-chip {
             background: #FFFFFF;
             border: 2px solid var(--border-dark);
@@ -325,7 +327,7 @@
             border-color: #7F1D1D !important;
         }
 
-        /* --- TWO-BUCKET LAYOUT (Q1 & Q7) --- */
+        /* --- TWO-BUCKET LAYOUT (Q1) --- */
         .buckets-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -365,7 +367,7 @@
             align-content: flex-start;
         }
 
-        /* --- SPLIT / THREE-COLUMN LAYOUTS --- */
+        /* --- SPLIT LAYOUT --- */
         .split-sample-grid {
             display: grid;
             grid-template-columns: 290px 1fr;
@@ -407,7 +409,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-width: 120px;
+            min-width: 110px;
             min-height: 30px;
             padding: 2px 10px;
             margin: 2px 3px;
@@ -446,6 +448,38 @@
             border: 2px solid #7F1D1D !important;
         }
 
+        /* --- TEXT INPUT SLOTS (Q7) --- */
+        .code-text-input {
+            background: #1E293B;
+            border: 2px solid #38BDF8;
+            border-radius: 8px;
+            color: #F8FAFC;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 13px;
+            font-weight: bold;
+            padding: 4px 10px;
+            min-width: 170px;
+            outline: none;
+            margin: 2px 4px;
+        }
+
+        .code-text-input:focus {
+            border-color: #BAE6FD;
+            background: #0F172A;
+        }
+
+        .code-text-input.input-correct {
+            background: var(--color-correct) !important;
+            color: #064E3B !important;
+            border-color: #064E3B !important;
+        }
+
+        .code-text-input.input-wrong {
+            background: var(--color-wrong) !important;
+            color: #7F1D1D !important;
+            border-color: #7F1D1D !important;
+        }
+
         .paired-block-wrapper {
             border: 2px solid #38BDF8;
             border-radius: 10px;
@@ -466,9 +500,9 @@
 
         .paired-inner-placeholder {
             padding-left: 16px;
-            font-size: 12px;
-            color: #94A3B8;
-            font-style: italic;
+            font-size: 12.5px;
+            color: #F9A8D4;
+            font-weight: bold;
         }
 
         .paired-block-wrapper.slot-correct {
@@ -489,7 +523,7 @@
             color: #FCA5A5 !important;
         }
 
-        /* --- 2x2 SELECTION GRID (Q8-Q10) --- */
+        /* --- 2x2 SELECTION GRID (Q6, Q8, Q9, Q10) --- */
         .choices-stack-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -735,15 +769,15 @@
         <div id="view-home" class="game-view active">
             <div class="home-layout">
                 <h1 class="main-heading">HTML &amp; CSS Revision</h1>
-                <p style="color: #0369A1; font-weight: 600; margin-bottom: 28px;">10 Interactive Challenges • Tables, Lists, Styling &amp; Attributes</p>
-                <button id="btn-start-quiz" class="btn-gameplay" onclick="initializeQuizArena()">Start Exploring</button>
+                <p style="color: #0369A1; font-weight: 600; margin-bottom: 28px;">10 Interactive Challenges • Styles, Attributes, Linked CSS &amp; Tables</p>
+                <button id="btn-start-quiz" class="btn-gameplay">Start Exploring</button>
             </div>
         </div>
 
         <!-- VIEW 2: QUIZ ARENA -->
         <div id="view-arena" class="game-view">
             <div class="arena-subbar">
-                <div id="arena-level-header" class="level-headline">Part 1: Attributes, Image Styling &amp; Page Structure</div>
+                <div id="arena-level-header" class="level-headline">Part 1: Style Properties, HTML Attributes &amp; Structure</div>
                 <div id="arena-timer-container" class="progress-timer-bar">
                     <div id="arena-timer-fill" class="timer-progress-fill"></div>
                     <span id="arena-timer-text" class="timer-text-overlay">60s</span>
@@ -781,11 +815,11 @@
                 <!-- SCORE METRICS -->
                 <div class="score-metrics-card">
                     <div class="score-row">
-                        <span>Part 1: Attributes, Styling &amp; Layouts (Q1-5)</span>
+                        <span>Part 1: Styles, Attributes &amp; Structure (Q1-5)</span>
                         <span id="rep-l1-score" style="color: #0369A1;">0 / 5</span>
                     </div>
                     <div class="score-row">
-                        <span>Part 2: Tables, Properties &amp; Formatting (Q6-10)</span>
+                        <span>Part 2: External CSS, Tables &amp; Tags (Q6-10)</span>
                         <span id="rep-l2-score" style="color: #0369A1;">0 / 5</span>
                     </div>
                     <div style="display: flex; justify-content: space-between; font-weight: bold; font-size: 15px; padding-top: 4px; color: #15803D;">
@@ -810,7 +844,7 @@
                 <div class="handwritten-note-card">
                     <div class="handwritten-title">Dear Web Designer,</div>
                     <p id="handwritten-note-body" class="handwritten-body">
-                        Wonderful job completing this HTML &amp; CSS revision! Mastering table attributes, dashed image borders, Roman ordered lists, and text formatting gives you full control over how your webpages look. Keep building!
+                        Wonderful job completing this HTML &amp; CSS revision! Sorting style properties from HTML attributes, linking external stylesheets, building Roman ordered lists, and styling text accurately will make your webpages shine. Keep building!
                     </p>
                     <div class="handwritten-signature">— Tutor Priyadarshini</div>
                 </div>
@@ -833,208 +867,207 @@
     </div>
 
     <script>
-        // 10 INTERACTIVE HTML & CSS REVISION QUESTIONS (SET 2)
+        // 10 INTERACTIVE HTML & CSS REVISION QUESTIONS (SET 3)
         const fullQuizChallengesRepo = [
-            // --- Q1: TWO-BUCKET SORTING (TABLE ATTRIBUTES VS OTHER ATTRIBUTES) ---
+            // --- Q1: TWO-BUCKET SORTING (STYLE PROPERTIES VS HTML ATTRIBUTES) ---
             {
                 type: "buckets",
-                promptHtml: `Question 1: Sort the items into <span class="hl-teal">Table Attributes</span> and <span class="hl-orange">Other HTML Attributes</span>.`,
-                plainPrompt: "Question 1: Sort the attributes into Table Attributes and Other HTML Attributes.",
-                bucketA: { id: "table_attr", title: "Table Attributes", colorClass: "hl-teal" },
-                bucketB: { id: "other_attr", title: "Other HTML Attributes", colorClass: "hl-orange" },
+                promptHtml: `Question 1: Sort each item into <span class="hl-purple">Style Properties</span> or <span class="hl-orange">HTML Attributes</span>.`,
+                plainPrompt: "Question 1: Sort the items into Style Properties and HTML Attributes.",
+                bucketA: { id: "style_props", title: "Style Properties", colorClass: "hl-purple" },
+                bucketB: { id: "html_attrs", title: "HTML Attributes", colorClass: "hl-orange" },
                 items: [
-                    { id: "a1", label: "rowspan", target: "table_attr" },
-                    { id: "a2", label: "colspan", target: "table_attr" },
-                    { id: "a3", label: "cellpadding", target: "table_attr" },
-                    { id: "a4", label: "border", target: "table_attr" },
-                    { id: "a5", label: "src", target: "other_attr" },
-                    { id: "a6", label: "href", target: "other_attr" },
-                    { id: "a7", label: "alt", target: "other_attr" },
-                    { id: "a8", label: "type", target: "other_attr" }
+                    { id: "s1", label: "color", target: "style_props" },
+                    { id: "s3", label: "background-color", target: "style_props" },
+                    { id: "s4", label: "font-family", target: "style_props" },
+                    { id: "s5", label: "border-collapse", target: "style_props" },
+                    { id: "h1", label: "colspan", target: "html_attrs" },
+                    { id: "h2", label: "alt", target: "html_attrs" },
+                    { id: "h3", label: "src", target: "html_attrs" }
                 ],
-                explanation: "rowspan, colspan, cellpadding, and border are used to configure HTML tables, whereas src, href, alt, and type belong to images, links, and lists."
+                explanation: "color, background-color, font-family, and border-collapse are CSS style properties. colspan, alt, and src are HTML attributes placed directly inside HTML tags."
             },
 
-            // --- Q2: IMAGE WITH DASHED RED BORDER & DIMENSIONS (STYLE ATTRIBUTE BUILDER) ---
+            // --- Q2: CSS h1 { ... } PROPERTY DRAG-AND-DROP BUILDER ---
             {
-                type: "styled_image",
-                promptHtml: `Question 2: Drag the matching CSS properties into the <span class="hl-purple">style</span> attribute to recreate the sample image with a dashed red border.`,
-                plainPrompt: "Question 2: Style the image with width, height, and border: 2px dashed red.",
+                type: "css_h1",
+                promptHtml: `Question 2: Drag the matching CSS properties inside the <span class="hl-purple">h1 { }</span> curly brackets to recreate the sample heading below.`,
+                plainPrompt: "Question 2: Complete the CSS rule for h1 using color, font-family, and text-align.",
                 sampleHtml: `
                     <div class="sample-mockup-box">
-                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Output (Width: 160px, Height: 100px, Dashed Red Border)</div>
-                        <div class="sample-mockup-body" style="display:flex; align-items:center; gap:14px;">
-                            <div style="width:160px; height:100px; border: 2px dashed red; border-radius:6px; background: linear-gradient(135deg, #BAE6FD 0%, #7DD3FC 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; font-weight:800; color:#0F172A; font-size:12px;">
-                                <span style="font-size:24px;">🌄</span>
-                                <span>nature.jpg</span>
-                            </div>
-                            <span style="font-size:12.5px; color:#475569; font-weight:600;">Image has 160px width, 100px height, and a 2px dashed red border.</span>
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Output</div>
+                        <div class="sample-mockup-body" style="background:#FFFFFF;">
+                            <h1 style="color: navy; font-family: Arial; text-align: center; font-size: 24px; margin: 0;">Welcome to Coding!</h1>
                         </div>
                     </div>
                 `,
-                tokens: ["width", "height", "border", "bgcolor", "font-family", "text-align"],
-                expectedSlots: ["width", "height", "border"],
-                explanation: "Inside the style attribute, width and height set the image size, while border: 2px dashed red; sets the width, dashed style, and red color together."
+                tokens: ["color", "font-family", "text-align", "src", "colspan", "alt"],
+                expectedSlots: ["color", "font-family", "text-align"],
+                explanation: "Inside the h1 { } CSS rule, color sets the text color (navy), font-family sets the typeface (Arial), and text-align centers the heading."
             },
 
-            // --- Q3: COLORS OF THE RAINBOW (ORANGE PAGE + PAIRED TAGS) ---
+            // --- Q3: PINK WEBPAGE WITH CAT IMAGE (PAIRED TAGS) ---
             {
-                type: "rainbow_page",
-                promptHtml: `Question 3: Build the HTML page structure to match the <span class="hl-orange">orange</span> webpage titled <strong>Colors of the Rainbow</strong>.`,
-                plainPrompt: "Question 3: Build the orange webpage with the title 'Colors of the Rainbow'.",
+                type: "cat_page",
+                promptHtml: `Question 3: Build the HTML page structure to match the <span class="hl-pink">pink</span> webpage displaying a <strong>cat image</strong> inside the body.`,
+                plainPrompt: "Question 3: Build the pink webpage displaying a cat image inside the body tag.",
                 sampleHtml: `
                     <div class="sample-mockup-box">
-                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Tab: Colors of the Rainbow</div>
-                        <div class="sample-mockup-body" style="background:#FB923C; color:#FFFFFF; font-weight:800; min-height:54px;">
-                            <div style="font-size:16px; margin-bottom:2px;">Colors of the Rainbow</div>
-                            <div style="font-size:12px; font-weight:600;">Red, Orange, Yellow, Green, Blue, Indigo, Violet</div>
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Tab: Cute Cat Page</div>
+                        <div class="sample-mockup-body" style="background:#FBCFE8; color:#0F172A; font-weight:800; display:flex; align-items:center; gap:14px;">
+                            <div style="width:70px; height:60px; background:#FFFFFF; border:2px solid #0F172A; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:32px;">🐱</div>
+                            <div>
+                                <div style="font-size:15px;">Cute Cat Page</div>
+                                <div style="font-size:12px; font-weight:600; color:#831843;">Background: pink • Image: cat.jpg</div>
+                            </div>
                         </div>
                     </div>
                 `,
                 blocks: [
-                    { id: "r_html", open: "<html>", close: "</html>", innerHint: "", targetSlot: 0 },
-                    { id: "r_head", open: "<head>", close: "</head>", innerHint: "", targetSlot: 1 },
-                    { id: "r_title_ok", open: "<title>Colors of the Rainbow", close: "</title>", innerHint: "", targetSlot: 2 },
-                    { id: "r_title_bad", open: "<title>My Red Page", close: "</title>", innerHint: "", targetSlot: -1 },
-                    { id: "r_body_orange", open: '<body bgcolor="orange">', close: "</body>", innerHint: "<h1>Colors of the Rainbow</h1>", targetSlot: 3 },
-                    { id: "r_body_green", open: '<body bgcolor="green">', close: "</body>", innerHint: "<h1>Colors of the Rainbow</h1>", targetSlot: -1 }
+                    { id: "c_html", open: "<html>", close: "</html>", innerHint: "", targetSlot: 0 },
+                    { id: "c_head", open: "<head>", close: "</head>", innerHint: "", targetSlot: 1 },
+                    { id: "c_title_ok", open: "<title>Cute Cat Page", close: "</title>", innerHint: "", targetSlot: 2 },
+                    { id: "c_title_bad", open: "<title>Dog Park", close: "</title>", innerHint: "", targetSlot: -1 },
+                    { id: "c_body_pink", open: '<body bgcolor="pink">', close: "</body>", innerHint: "", targetSlot: 3 },
+                    { id: "c_body_blue", open: '<body bgcolor="blue">', close: "</body>", innerHint: "", targetSlot: -1 },
+                    { id: "c_img_ok", open: '<img src="cat.jpg" alt="Cute Cat">', close: "", innerHint: "", targetSlot: 4 },
+                    { id: "c_img_bad", open: '<img href="cat.jpg" alt="Cute Cat">', close: "", innerHint: "", targetSlot: -1 }
                 ],
-                explanation: 'Place <title>Colors of the Rainbow</title> inside <head> for the browser tab title, and use <body bgcolor="orange"> to make the page background orange.'
+                explanation: 'Place <title>Cute Cat Page</title> inside <head>, and use <body bgcolor="pink"> with <img src="cat.jpg" alt="Cute Cat"> inside the body to display the cat image on a pink background.'
             },
 
-            // --- Q4: ORDERED LIST OF MAMMALS (ROMAN I, II, III) ---
+            // --- Q4: LINK EXTERNAL CSS FILE ---
             {
-                type: "mammals_list",
-                promptHtml: `Question 4: Complete the ordered list of mammals using <span class="hl-blue">Roman numerals (I, II, III)</span> to match the sample output.`,
-                plainPrompt: "Question 4: Build an ordered list of mammals with Roman numerals (I, II, III).",
+                type: "link_css",
+                promptHtml: `Question 4: Look at <strong>style.css</strong> on the left. The <span class="hl-blue">&lt;link&gt;</span> line is missing inside <strong>index.html</strong>. Choose the correct link block to connect the CSS file.`,
+                plainPrompt: "Question 4: Identify the correct <link> tag to connect style.css to index.html.",
+                explanation: 'To link an external CSS file named style.css inside <head>, use: <link rel="stylesheet" href="style.css">.'
+            },
+
+            // --- Q5: TAGS AROUND HEADING, PARAGRAPH & ROMAN LIST ---
+            {
+                type: "roman_combo",
+                promptHtml: `Question 5: Drag the correct HTML tags around the <strong>heading</strong>, <strong>paragraph</strong>, and <span class="hl-blue">Roman numeral list</span> to match the sample output.`,
+                plainPrompt: "Question 5: Place the correct tags around the heading, paragraph, and Roman numeral list.",
                 tokens: [
-                    "<ol", 'type="I">', "<li>Dolphin</li>", "<li>Elephant</li>", "<li>Tiger</li>", "</ol>",
-                    "<ul", 'type="1">', 'type="A">', "</ul>"
+                    "<h1>", "</h1>", "<p>", "</p>", "<ol", 'type="I">', "</ol>",
+                    "<ul>", "</ul>", 'type="a"'
                 ],
                 expectedSlots: [
-                    "<ol", 'type="I">', "<li>Dolphin</li>", "<li>Elephant</li>", "<li>Tiger</li>", "</ol>"
+                    "<h1>", "</h1>", "<p>", "</p>", "<ol", 'type="I">', "</ol>"
                 ],
-                explanation: 'An ordered list uses <ol type="I"> to display uppercase Roman numerals (I, II, III) with each mammal wrapped in <li>...</li>.'
+                explanation: 'Use <h1>...</h1> for the main heading, <p>...</p> for the paragraph, and <ol type="I">...</ol> to display an ordered list with uppercase Roman numerals (I, II, III).'
             },
 
-            // --- Q5: MY SCHOOL PARAGRAPH (CENTERED BOLD H1 + GREEN PARAGRAPH) ---
+            // --- Q6: WHY CREATE A SEPARATE CSS FILE? ---
             {
-                type: "my_school",
-                promptHtml: `Question 5: Drag the correct tags and color into the code below to match the <span class="hl-teal">My School</span> sample output.`,
-                plainPrompt: "Question 5: Style the centered bold 'My School' heading and green paragraph text.",
+                type: "mcq",
+                promptHtml: `Question 6: Why do web developers usually create a separate external <strong>CSS file</strong> (like <code>style.css</code>)?`,
+                plainPrompt: "Question 6: Why do we create a separate CSS file?",
+                choices: [
+                    "So we can reuse the same styling across multiple pages without rewriting it",
+                    "Because HTML pages cannot display text without a CSS file",
+                    "To replace the <body> tag inside every webpage",
+                    "So images automatically turn into clickable buttons"
+                ],
+                correctIdx: 0,
+                explanation: "An external CSS file lets you link the same design rules to many HTML pages at once, saving time and keeping all pages consistent."
+            },
+
+            // --- Q7: FIX THE WRONG VALUES BY TYPING TEXT ---
+            {
+                type: "text_fix",
+                promptHtml: `Question 7: Look at the sample page below. The CSS values on the right are currently <span class="hl-orange">wrong</span>! Type the correct value into each box.`,
+                plainPrompt: "Question 7: Type the correct CSS values for font-family, color, and border.",
                 sampleHtml: `
                     <div class="sample-mockup-box">
-                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Output</div>
-                        <div class="sample-mockup-body">
-                            <h1 style="text-align:center; font-weight:bold; font-size:18px; margin-bottom:6px; color:#0F172A;">My School</h1>
-                            <p style="color:green; font-size:13px; line-height:1.45; margin:0;">
-                                My school has a big library and a sunny playground. Our teachers help us learn coding and science every day. I love spending time there with my friends.
-                            </p>
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Page</div>
+                        <div class="sample-mockup-body" style="padding: 14px;">
+                            <div style="border: 2px dotted black; padding: 12px 14px; font-family: Arial; color: blue; font-size: 14px; line-height: 1.5; border-radius: 6px;">
+                                This page uses Arial font, and the border is 2px in size.
+                            </div>
                         </div>
                     </div>
                 `,
-                tokens: ["<h1>", "</h1>", "<p", "green", "</p>", "<h6>", "red", "<div>"],
-                expectedSlots: ["<h1>", "</h1>", "<p", "green", "</p>"],
-                explanation: 'Use <h1>...</h1> with text-align: center; for the main centered bold heading, and <p style="color: green;">...</p> for the green paragraph.'
-            },
-
-            // --- Q6: MY TIME TABLE (3 ROWS x 2 COLUMNS TABLE BUILDER) ---
-            {
-                type: "timetable",
-                promptHtml: `Question 6: Complete the HTML code for <span class="hl-blue">My Time Table</span> shown on the left by dropping the right tags line by line.`,
-                plainPrompt: "Question 6: Complete the HTML table code for My Time Table.",
-                tokens: ["<table>", "<tr>", "<th>", "</th>", "<td>", "</td>", "</tr>", "</table>"],
-                expectedSlots: ["<table>", "<tr>", "<th>", "</th>", "<td>", "</td>", "</tr>", "</table>"],
-                explanation: "An HTML table starts with <table>, uses <tr> for each row, <th> for header cells, and <td> for table data cells."
-            },
-
-            // --- Q7: TWO-BUCKET SORTING (HTML ATTRIBUTES VS CSS PROPERTIES) ---
-            {
-                type: "buckets",
-                promptHtml: `Question 7: Separate the <span class="hl-blue">HTML Attributes</span> from the <span class="hl-purple">CSS Properties</span>.`,
-                plainPrompt: "Question 7: Differentiate between HTML Attributes and CSS Properties.",
-                bucketA: { id: "attrs", title: "HTML Attributes", colorClass: "hl-blue" },
-                bucketB: { id: "css_props", title: "CSS Properties", colorClass: "hl-purple" },
-                items: [
-                    { id: "c1", label: "src", target: "attrs" },
-                    { id: "c2", label: "href", target: "attrs" },
-                    { id: "c3", label: "style", target: "attrs" },
-                    { id: "c4", label: "bgcolor", target: "attrs" },
-                    { id: "c5", label: "border", target: "css_props" },
-                    { id: "c6", label: "background-color", target: "css_props" },
-                    { id: "c7", label: "color", target: "css_props" },
-                    { id: "c8", label: "font-family", target: "css_props" }
+                fields: [
+                    { id: "tf_font", prop: "font-family", wrongVal: "Comic Sans", expected: ["arial"] },
+                    { id: "tf_color", prop: "color", wrongVal: "yellow", expected: ["blue"] },
+                    { id: "tf_border", prop: "border", wrongVal: "1px solid red", expected: ["2px dotted black"] }
                 ],
-                explanation: "src, href, style, and bgcolor are HTML attributes written inside tags, while border, background-color, color, and font-family are CSS style properties."
+                explanation: "Looking at the sample page, the correct values are: font-family: Arial;  color: blue;  border: 2px dotted black;"
             },
 
-            // --- Q8: JOINED TABLE BORDERS (MULTIPLE CHOICE - NO TIMER) ---
+            // --- Q8: DIFFERENCE BETWEEN BGCOLOR AND BACKGROUND-COLOR ---
             {
                 type: "mcq",
-                promptHtml: `Question 8: Which CSS style is needed to create an HTML table with single, joined borders instead of double borders?`,
-                plainPrompt: "Question 8: Which style is needed to create a table with joined borders?",
+                promptHtml: `Question 8: What is the difference between <span class="hl-orange">bgcolor</span> and <span class="hl-purple">background-color</span>?`,
+                plainPrompt: "Question 8: What is the difference between bgcolor and background-color?",
                 choices: [
-                    "border-collapse: collapse;",
-                    "border-join: single;",
-                    "table-border: merge;",
-                    "border-spacing: merge;"
+                    "bgcolor is an HTML attribute, while background-color is a CSS property",
+                    "bgcolor is a CSS property, while background-color is an HTML attribute",
+                    "bgcolor only works for text, while background-color only works for tables",
+                    "There is no difference; both are HTML tags"
                 ],
                 correctIdx: 0,
-                explanation: "border-collapse: collapse; merges adjacent cell borders into a single clean border line."
+                explanation: 'bgcolor is an older HTML attribute written like <body bgcolor="pink">, whereas background-color is a CSS property written inside style="..." or a CSS file.'
             },
 
-            // --- Q9: MERGE ROWS ATTRIBUTE WITH SAMPLE (MULTIPLE CHOICE - NO TIMER) ---
+            // --- Q9: COLSPAN TABLE HIGHLIGHT (NO MERGE ROWS) ---
             {
                 type: "mcq",
-                promptHtml: `Question 9: Look at the sample table below where two rows are merged vertically in the first column. Which attribute should I use to merge rows?`,
-                plainPrompt: "Question 9: Which attribute merges table cells vertically across rows?",
+                promptHtml: `Question 9: Look at the highlighted <span class="hl-teal">yellow</span> cell in the table below. Which attribute creates this?`,
+                plainPrompt: "Question 9: Which attribute creates the highlighted yellow cell?",
                 sampleHtml: `
                     <div class="sample-mockup-box">
-                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Merged Rows</div>
+                        <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Table Output</div>
                         <div class="sample-mockup-body">
-                            <table class="sample-tt" style="max-width:300px;">
+                            <table class="sample-tt" style="max-width:340px;">
                                 <tr>
-                                    <td rowspan="2" style="background:#FEF08A; font-weight:800; text-align:center;">Morning<br>(Merged Rows)</td>
-                                    <td>Wake up &amp; Yoga</td>
+                                    <th colspan="2" style="background:#FEF08A; text-align:center; font-weight:800;">Weekend Schedule</th>
                                 </tr>
                                 <tr>
-                                    <td>Breakfast</td>
+                                    <td>Saturday</td>
+                                    <td>Coding Club</td>
+                                </tr>
+                                <tr>
+                                    <td>Sunday</td>
+                                    <td>Reading</td>
                                 </tr>
                             </table>
                         </div>
                     </div>
                 `,
                 choices: [
-                    "rowspan",
                     "colspan",
-                    "rowmerge",
-                    "cellspan"
+                    "rowspan",
+                    "cellpadding",
+                    "border-collapse"
                 ],
                 correctIdx: 0,
-                explanation: 'The rowspan attribute (e.g., rowspan="2") merges a cell vertically across multiple rows, while colspan merges columns horizontally.'
+                explanation: 'The colspan attribute (e.g., colspan="2") stretches a cell horizontally across multiple columns.'
             },
 
-            // --- Q10: ITALIC TEXT TAG WITH SAMPLE SENTENCE (MULTIPLE CHOICE - NO TIMER) ---
+            // --- Q10: "I LOVE DOGS" RED & BOLD USING H6 ---
             {
                 type: "mcq",
-                promptHtml: `Question 10: Look at the sentence below where one word is slanted. Which HTML tag turns part of a text into <em>italic</em>?`,
-                plainPrompt: "Question 10: Which HTML tag turns part of a text into italic?",
+                promptHtml: `Question 10: Look at the sample output below where the word <strong>dogs</strong> is red and bold. Which HTML code matches this correctly?`,
+                plainPrompt: "Question 10: Choose the correct code for 'I love dogs' with 'dogs' in red and bold.",
                 sampleHtml: `
                     <div class="sample-mockup-box">
                         <div class="sample-mockup-bar"><span class="sample-dots"><span></span><span></span><span></span></span> Sample Output</div>
-                        <div class="sample-mockup-body" style="font-size:15px;">
-                            Learning HTML and CSS is <i style="color:#0284C7; font-weight:600;">super</i> fun!
+                        <div class="sample-mockup-body" style="font-size:16px;">
+                            I love <span style="color:red; font-weight:bold;">dogs</span>
                         </div>
                     </div>
                 `,
                 choices: [
-                    "<i>",
-                    "<b>",
-                    "<u>",
-                    "<p>"
+                    '<p>I love <h6 style="color: red; font-weight: bold;">dogs</h6></p>',
+                    '<p>I love <h6 bgcolor="red">dogs</h6></p>',
+                    '<p>I love <b style="background-color: red;">dogs</b></p>',
+                    '<h6>I love <p style="color: red;">dogs</p></h6>'
                 ],
                 correctIdx: 0,
-                explanation: "The <i>...</i> tag displays text in italics, whereas <b> makes text bold, <u> underlines text, and <p> creates a paragraph."
+                explanation: 'Inside the <p> tag, "I love" stays normal while "dogs" is wrapped in an <h6> tag styled with color: red; font-weight: bold;.'
             }
         ];
 
@@ -1172,9 +1205,9 @@
             arenaQuestionText.innerHTML = qObj.promptHtml;
 
             if (activeIndex < 5) {
-                arenaLevelHeader.innerText = "Part 1: Attributes, Styling & Layouts";
+                arenaLevelHeader.innerText = "Part 1: Styles, Attributes & Structure";
             } else {
-                arenaLevelHeader.innerText = "Part 2: Tables, Properties & Formatting";
+                arenaLevelHeader.innerText = "Part 2: External CSS, Tables & Tags";
             }
 
             if (qObj.sampleHtml) {
@@ -1185,24 +1218,24 @@
                 renderBucketsQuestion(qObj);
                 btnResetBoard.style.display = "inline-block";
                 btnSubmitAnswer.style.display = "inline-block";
-            } else if (qObj.type === "styled_image") {
-                renderStyledImageQuestion(qObj);
+            } else if (qObj.type === "css_h1") {
+                renderCssH1Question(qObj);
                 btnResetBoard.style.display = "inline-block";
                 btnSubmitAnswer.style.display = "inline-block";
-            } else if (qObj.type === "rainbow_page") {
-                renderRainbowPageQuestion(qObj);
+            } else if (qObj.type === "cat_page") {
+                renderCatPageQuestion(qObj);
                 btnResetBoard.style.display = "inline-block";
                 btnSubmitAnswer.style.display = "inline-block";
-            } else if (qObj.type === "mammals_list") {
-                renderMammalsListQuestion(qObj);
+            } else if (qObj.type === "link_css") {
+                renderLinkCssQuestion(qObj);
                 btnResetBoard.style.display = "inline-block";
                 btnSubmitAnswer.style.display = "inline-block";
-            } else if (qObj.type === "my_school") {
-                renderMySchoolQuestion(qObj);
+            } else if (qObj.type === "roman_combo") {
+                renderRomanComboQuestion(qObj);
                 btnResetBoard.style.display = "inline-block";
                 btnSubmitAnswer.style.display = "inline-block";
-            } else if (qObj.type === "timetable") {
-                renderTimetableQuestion(qObj);
+            } else if (qObj.type === "text_fix") {
+                renderTextFixQuestion(qObj);
                 btnResetBoard.style.display = "inline-block";
                 btnSubmitAnswer.style.display = "inline-block";
             } else if (qObj.type === "mcq") {
@@ -1241,7 +1274,7 @@
         }
 
         // ==========================================
-        // 1. TWO-BUCKET SORTING (Q1 & Q7)
+        // 1. TWO-BUCKET SORTING (Q1)
         // ==========================================
         function renderBucketsQuestion(qObj) {
             const shuffledItems = shuffledCopy(qObj.items);
@@ -1331,9 +1364,9 @@
         }
 
         // ==========================================
-        // 2. STYLED IMAGE WITH DASHED RED BORDER (Q2)
+        // 2. CSS h1 { ... } PROPERTY BUILDER (Q2)
         // ==========================================
-        function renderStyledImageQuestion(qObj) {
+        function renderCssH1Question(qObj) {
             const tokens = shuffledCopy(qObj.tokens);
             activeQuestionState = { slots: new Array(qObj.expectedSlots.length).fill(null) };
 
@@ -1346,11 +1379,11 @@
             const builderBox = document.createElement("div");
             builderBox.className = "code-builder-box";
             builderBox.innerHTML = `
-                <div>&lt;img src="nature.jpg" style="</div>
-                <div style="padding-left: 24px;">${makeSlotHtml(0, "property 1")}: 160px;</div>
-                <div style="padding-left: 24px;">${makeSlotHtml(1, "property 2")}: 100px;</div>
-                <div style="padding-left: 24px;">${makeSlotHtml(2, "property 3")}: 2px dashed red;</div>
-                <div>"&gt;</div>
+                <div>h1 {</div>
+                <div style="padding-left: 24px;">${makeSlotHtml(0, "property 1")}: navy;</div>
+                <div style="padding-left: 24px;">${makeSlotHtml(1, "property 2")}: Arial;</div>
+                <div style="padding-left: 24px;">${makeSlotHtml(2, "property 3")}: center;</div>
+                <div>}</div>
             `;
 
             arenaWorkspace.appendChild(poolDiv);
@@ -1359,12 +1392,12 @@
         }
 
         // ==========================================
-        // 3. COLORS OF THE RAINBOW PAGE (Q3 - PAIRED TAGS)
+        // 3. PINK WEBPAGE WITH CAT IMAGE (Q3 - PAIRED TAGS)
         // ==========================================
-        function renderRainbowPageQuestion(qObj) {
+        function renderCatPageQuestion(qObj) {
             const shuffledBlocks = shuffledCopy(qObj.blocks);
             activeQuestionState = {
-                slots: new Array(4).fill(null)
+                slots: new Array(5).fill(null)
             };
 
             const poolDiv = document.createElement("div");
@@ -1376,7 +1409,9 @@
                 chip.style.flexDirection = "column";
                 chip.style.alignItems = "flex-start";
                 chip.style.gap = "2px";
-                chip.innerHTML = `<span>${escapeHtml(blk.open)}</span><span style="opacity:0.75;">${escapeHtml(blk.close)}</span>`;
+                chip.innerHTML = blk.close
+                    ? `<span>${escapeHtml(blk.open)}</span><span style="opacity:0.75;">${escapeHtml(blk.close)}</span>`
+                    : `<span>${escapeHtml(blk.open)}</span>`;
                 chip.draggable = true;
                 chip.addEventListener("dragstart", e => {
                     e.dataTransfer.setData("text/plain", JSON.stringify({ blockId: blk.id }));
@@ -1394,7 +1429,7 @@
             const builderBox = document.createElement("div");
             builderBox.className = "code-builder-box";
             builderBox.innerHTML = `
-                <div style="font-size:12px; color:#94A3B8; margin-bottom:8px;">Drop the paired tags into the nested containers:</div>
+                <div style="font-size:12px; color:#94A3B8; margin-bottom:8px;">Drop the tags into the nested containers:</div>
                 <div id="q3-nest-0" class="paired-block-wrapper" style="border-style:dashed; border-color:#38BDF8;">
                     <div id="q3-slot-0" class="code-slot" data-slot="0" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 1. Outer Document Tag ]</div>
                     <div style="padding-left: 22px; display:flex; flex-direction:column; gap:6px;">
@@ -1402,15 +1437,20 @@
                             <div id="q3-slot-1" class="code-slot" data-slot="1" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 2. Header Section Tag ]</div>
                             <div style="padding-left: 22px;">
                                 <div id="q3-nest-2" class="paired-block-wrapper" style="border-style:dashed; border-color:#38BDF8; margin:0;">
-                                    <div id="q3-slot-2" class="code-slot" data-slot="2" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 3. Rainbow Title Tag ]</div>
+                                    <div id="q3-slot-2" class="code-slot" data-slot="2" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 3. Cute Cat Title Tag ]</div>
                                     <div id="q3-close-2" class="paired-tag-line" style="display:none;"></div>
                                 </div>
                             </div>
                             <div id="q3-close-1" class="paired-tag-line" style="display:none;"></div>
                         </div>
                         <div id="q3-nest-3" class="paired-block-wrapper" style="border-style:dashed; border-color:#38BDF8; margin:0;">
-                            <div id="q3-slot-3" class="code-slot" data-slot="3" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 4. Orange Body Tag ]</div>
-                            <div id="q3-inner-3" class="paired-inner-placeholder" style="display:none;"></div>
+                            <div id="q3-slot-3" class="code-slot" data-slot="3" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 4. Pink Body Tag ]</div>
+                            <div style="padding-left: 22px;">
+                                <div id="q3-nest-4" class="paired-block-wrapper" style="border-style:dashed; border-color:#38BDF8; margin:0;">
+                                    <div id="q3-slot-4" class="code-slot" data-slot="4" style="display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;">[ 5. Cat Image Tag ]</div>
+                                    <div id="q3-close-4" class="paired-tag-line" style="display:none;"></div>
+                                </div>
+                            </div>
                             <div id="q3-close-3" class="paired-tag-line" style="display:none;"></div>
                         </div>
                     </div>
@@ -1421,7 +1461,7 @@
             arenaWorkspace.appendChild(poolDiv);
             arenaWorkspace.appendChild(builderBox);
 
-            for (let s = 0; s < 4; s++) {
+            for (let s = 0; s < 5; s++) {
                 const slotEl = document.getElementById(`q3-slot-${s}`);
                 const nestEl = document.getElementById(`q3-nest-${s}`);
 
@@ -1465,7 +1505,6 @@
             const nestEl = document.getElementById(`q3-nest-${slotIdx}`);
             const slotEl = document.getElementById(`q3-slot-${slotIdx}`);
             const closeEl = document.getElementById(`q3-close-${slotIdx}`);
-            const inner3El = document.getElementById("q3-inner-3");
 
             nestEl.style.borderStyle = "solid";
             slotEl.classList.add("filled");
@@ -1476,18 +1515,14 @@
             slotEl.style.color = "#BAE6FD";
             slotEl.innerText = blk.open;
 
-            if (slotIdx === 3 && inner3El) {
-                if (blk.innerHint) {
-                    inner3El.style.display = "block";
-                    inner3El.innerText = blk.innerHint;
-                } else {
-                    inner3El.style.display = "none";
-                }
-            }
-
             if (closeEl) {
-                closeEl.style.display = "block";
-                closeEl.innerText = blk.close;
+                if (blk.close) {
+                    closeEl.style.display = "block";
+                    closeEl.innerText = blk.close;
+                } else {
+                    closeEl.style.display = "none";
+                    closeEl.innerText = "";
+                }
             }
         }
 
@@ -1495,25 +1530,21 @@
             const labels = [
                 "[ 1. Outer Document Tag ]",
                 "[ 2. Header Section Tag ]",
-                "[ 3. Rainbow Title Tag ]",
-                "[ 4. Orange Body Tag ]"
+                "[ 3. Cute Cat Title Tag ]",
+                "[ 4. Pink Body Tag ]",
+                "[ 5. Cat Image Tag ]"
             ];
             activeQuestionState.slots[slotIdx] = null;
 
             const nestEl = document.getElementById(`q3-nest-${slotIdx}`);
             const slotEl = document.getElementById(`q3-slot-${slotIdx}`);
             const closeEl = document.getElementById(`q3-close-${slotIdx}`);
-            const inner3El = document.getElementById("q3-inner-3");
 
             nestEl.style.borderStyle = "dashed";
             slotEl.className = "code-slot";
             slotEl.style.cssText = "display:flex; width:100%; justify-content:flex-start; padding:6px 12px; margin:0;";
             slotEl.innerText = labels[slotIdx];
 
-            if (slotIdx === 3 && inner3El) {
-                inner3El.style.display = "none";
-                inner3El.innerText = "";
-            }
             if (closeEl) {
                 closeEl.style.display = "none";
                 closeEl.innerText = "";
@@ -1521,26 +1552,34 @@
         }
 
         // ==========================================
-        // 4. ORDERED LIST OF MAMMALS - ROMAN I, II, III (Q4)
+        // 4. LINK EXTERNAL CSS FILE (Q4)
         // ==========================================
-        function renderMammalsListQuestion(qObj) {
-            const tokens = shuffledCopy(qObj.tokens);
-            activeQuestionState = { slots: new Array(qObj.expectedSlots.length).fill(null) };
+        function renderLinkCssQuestion(qObj) {
+            const correctLink = '<link rel="stylesheet" href="style.css">';
+            const tokens = shuffledCopy([
+                correctLink,
+                '<link rel="style" src="style.css">',
+                '<script src="style.css"><\/script>',
+                '<a href="style.css">style</a>',
+                '<img src="style.css">'
+            ]);
+            activeQuestionState = { slots: [null], expected: [correctLink] };
 
             const grid = document.createElement("div");
             grid.className = "split-sample-grid";
 
-            const sampleCard = document.createElement("div");
-            sampleCard.className = "side-panel-card";
-            sampleCard.innerHTML = `
-                <div class="side-panel-title">Sample Output</div>
-                <div style="background:#FFFFFF; border:2px solid var(--border-dark); border-radius:10px; padding:12px 18px;">
-                    <div style="font-weight:800; margin-bottom:4px; color:#0F172A;">Mammals</div>
-                    <ol type="I" style="padding-left:24px; font-weight:600; line-height:1.8;">
-                        <li>Dolphin</li>
-                        <li>Elephant</li>
-                        <li>Tiger</li>
-                    </ol>
+            const cssCard = document.createElement("div");
+            cssCard.className = "side-panel-card";
+            cssCard.innerHTML = `
+                <div class="side-panel-title">style.css</div>
+                <div class="code-builder-box" style="font-size:12.5px; line-height:1.6; padding:12px;">
+                    <div style="color:#7DD3FC;">body {</div>
+                    <div style="padding-left:14px;">background-color: #E0F2FE;</div>
+                    <div style="color:#7DD3FC;">}</div>
+                    <div style="color:#86EFAC; margin-top:8px;">p {</div>
+                    <div style="padding-left:14px;">color: navy;</div>
+                    <div style="padding-left:14px;">font-size: 16px;</div>
+                    <div style="color:#86EFAC;">}</div>
                 </div>
             `;
 
@@ -1551,58 +1590,35 @@
                 poolDiv.appendChild(createDraggableTokenChip(tok, `q4-tok-${idx}`));
             });
 
-            const builderBox = document.createElement("div");
-            builderBox.className = "code-builder-box";
-            builderBox.innerHTML = `
-                <div>${makeSlotHtml(0, "open list")} ${makeSlotHtml(1, "roman type")}</div>
-                <div style="padding-left:24px;">${makeSlotHtml(2, "mammal 1")}</div>
-                <div style="padding-left:24px;">${makeSlotHtml(3, "mammal 2")}</div>
-                <div style="padding-left:24px;">${makeSlotHtml(4, "mammal 3")}</div>
-                <div>${makeSlotHtml(5, "close list")}</div>
+            const htmlCard = document.createElement("div");
+            htmlCard.className = "code-builder-box";
+            htmlCard.style.fontSize = "13px";
+            htmlCard.innerHTML = `
+                <div style="color:#94A3B8; font-size:11.5px; margin-bottom:6px;">index.html</div>
+                <div>&lt;html&gt;</div>
+                <div style="padding-left:16px;">&lt;head&gt;</div>
+                <div style="padding-left:32px;">&lt;title&gt;My Styled Page&lt;/title&gt;</div>
+                <div style="padding-left:32px;">${makeSlotHtml(0, "drop here")}</div>
+                <div style="padding-left:16px;">&lt;/head&gt;</div>
+                <div style="padding-left:16px;">&lt;body&gt;</div>
+                <div style="padding-left:32px;">&lt;p&gt;Hello, CSS!&lt;/p&gt;</div>
+                <div style="padding-left:16px;">&lt;/body&gt;</div>
+                <div>&lt;/html&gt;</div>
             `;
 
             rightCol.appendChild(poolDiv);
-            rightCol.appendChild(builderBox);
+            rightCol.appendChild(htmlCard);
 
-            grid.appendChild(sampleCard);
+            grid.appendChild(cssCard);
             grid.appendChild(rightCol);
             arenaWorkspace.appendChild(grid);
-            bindSlotEvents(builderBox);
+            bindSlotEvents(htmlCard);
         }
 
         // ==========================================
-        // 5. MY SCHOOL PARAGRAPH & HEADING (Q5)
+        // 5. HEADING, PARAGRAPH & ROMAN LIST (Q5)
         // ==========================================
-        function renderMySchoolQuestion(qObj) {
-            const tokens = shuffledCopy(qObj.tokens);
-            activeQuestionState = { slots: new Array(qObj.expectedSlots.length).fill(null) };
-
-            const poolDiv = document.createElement("div");
-            poolDiv.className = "token-pool";
-            tokens.forEach((tok, idx) => {
-                poolDiv.appendChild(createDraggableTokenChip(tok, `q5-tok-${idx}`));
-            });
-
-            const builderBox = document.createElement("div");
-            builderBox.className = "code-builder-box";
-            builderBox.innerHTML = `
-                <div>&lt;div style="text-align: center; font-weight: bold;"&gt;</div>
-                <div style="padding-left: 20px;">${makeSlotHtml(0, "tag 1")}My School${makeSlotHtml(1, "tag 2")}</div>
-                <div>&lt;/div&gt;</div>
-                <div style="margin-top: 6px;">${makeSlotHtml(2, "tag 3")} style="color: ${makeSlotHtml(3, "color")};"&gt;</div>
-                <div style="padding-left: 20px; color: #94A3B8; font-size: 12.5px;">My school has a big library and a sunny playground...</div>
-                <div>${makeSlotHtml(4, "tag 4")}</div>
-            `;
-
-            arenaWorkspace.appendChild(poolDiv);
-            arenaWorkspace.appendChild(builderBox);
-            bindSlotEvents(builderBox);
-        }
-
-        // ==========================================
-        // 6. MY TIME TABLE (VERTICAL LINE-BY-LINE TABLE BUILDER)
-        // ==========================================
-        function renderTimetableQuestion(qObj) {
+        function renderRomanComboQuestion(qObj) {
             const tokens = shuffledCopy(qObj.tokens);
             activeQuestionState = { slots: new Array(qObj.expectedSlots.length).fill(null) };
 
@@ -1613,26 +1629,14 @@
             sampleCard.className = "side-panel-card";
             sampleCard.innerHTML = `
                 <div class="side-panel-title">Sample Output</div>
-                <div style="background:#FFFFFF; border:2px solid var(--border-dark); border-radius:10px; padding:10px;">
-                    <div style="font-weight:800; text-align:center; margin-bottom:6px; font-size:14px;">My Time Table</div>
-                    <table class="sample-tt">
-                        <tr>
-                            <th>Time</th>
-                            <th>Activity</th>
-                        </tr>
-                        <tr>
-                            <td>6:30 to 7:30 a.m.</td>
-                            <td>Wake up and yoga</td>
-                        </tr>
-                        <tr>
-                            <td>9:00 a.m. to 5:00 p.m.</td>
-                            <td>In school</td>
-                        </tr>
-                        <tr>
-                            <td>6:00 p.m. to 9:00 p.m.</td>
-                            <td>Home study and homework</td>
-                        </tr>
-                    </table>
+                <div style="background:#FFFFFF; border:2px solid var(--border-dark); border-radius:10px; padding:12px 16px;">
+                    <h1 style="font-size:18px; margin-bottom:4px; color:#0F172A;">My Favorite Pets</h1>
+                    <p style="font-size:12.5px; margin-bottom:8px; color:#334155;">Pets are playful and friendly.</p>
+                    <ol type="I" style="padding-left:22px; font-weight:600; font-size:13px; line-height:1.7;">
+                        <li>Cat</li>
+                        <li>Dog</li>
+                        <li>Rabbit</li>
+                    </ol>
                 </div>
             `;
 
@@ -1640,50 +1644,20 @@
             const poolDiv = document.createElement("div");
             poolDiv.className = "token-pool";
             tokens.forEach((tok, idx) => {
-                poolDiv.appendChild(createDraggableTokenChip(tok, `q6-tok-${idx}`));
+                poolDiv.appendChild(createDraggableTokenChip(tok, `q5-tok-${idx}`));
             });
 
             const builderBox = document.createElement("div");
             builderBox.className = "code-builder-box";
             builderBox.style.fontSize = "13px";
-            builderBox.style.lineHeight = "1.75";
             builderBox.innerHTML = `
-                <div style="color:#F8FAFC; font-weight:bold;">&lt;h3&gt;My Time Table&lt;/h3&gt;</div>
-                <div>${makeSlotHtml(0, "tag 1")} border="1"&gt;</div>
-
-                <!-- Header Row (Highlighted in Sky Blue) -->
-                <div style="margin-left:16px; margin-top:6px; padding:6px 10px; border-left:3px solid #38BDF8; background:rgba(56, 189, 248, 0.12); border-radius:0 8px 8px 0; color:#7DD3FC;">
-                    <div>${makeSlotHtml(1, "tag 2")}</div>
-                    <div style="padding-left:20px;">${makeSlotHtml(2, "tag 3")}Time${makeSlotHtml(3, "tag 4")}</div>
-                    <div style="padding-left:20px;">&lt;th&gt;Activity&lt;/th&gt;</div>
-                    <div>&lt;/tr&gt;</div>
-                </div>
-
-                <!-- Data Row 1 (Highlighted in Mint Green) -->
-                <div style="margin-left:16px; margin-top:6px; padding:6px 10px; border-left:3px solid #4ADE80; background:rgba(74, 222, 128, 0.10); border-radius:0 8px 8px 0; color:#86EFAC;">
-                    <div>&lt;tr&gt;</div>
-                    <div style="padding-left:20px;">${makeSlotHtml(4, "tag 5")}6:30 to 7:30 a.m.${makeSlotHtml(5, "tag 6")}</div>
-                    <div style="padding-left:20px;">&lt;td&gt;Wake up and yoga&lt;/td&gt;</div>
-                    <div>${makeSlotHtml(6, "tag 7")}</div>
-                </div>
-
-                <!-- Data Row 2 (Highlighted in Warm Amber) -->
-                <div style="margin-left:16px; margin-top:6px; padding:6px 10px; border-left:3px solid #FBBF24; background:rgba(251, 191, 36, 0.10); border-radius:0 8px 8px 0; color:#FDE68A;">
-                    <div>&lt;tr&gt;</div>
-                    <div style="padding-left:20px;">&lt;td&gt;9:00 a.m. to 5:00 p.m.&lt;/td&gt;</div>
-                    <div style="padding-left:20px;">&lt;td&gt;In school&lt;/td&gt;</div>
-                    <div>&lt;/tr&gt;</div>
-                </div>
-
-                <!-- Data Row 3 (Highlighted in Soft Pink) -->
-                <div style="margin-left:16px; margin-top:6px; margin-bottom:6px; padding:6px 10px; border-left:3px solid #F472B6; background:rgba(244, 114, 182, 0.10); border-radius:0 8px 8px 0; color:#FBCFE8;">
-                    <div>&lt;tr&gt;</div>
-                    <div style="padding-left:20px;">&lt;td&gt;6:00 p.m. to 9:00 p.m.&lt;/td&gt;</div>
-                    <div style="padding-left:20px;">&lt;td&gt;Home study and homework&lt;/td&gt;</div>
-                    <div>&lt;/tr&gt;</div>
-                </div>
-
-                <div>${makeSlotHtml(7, "tag 8")}</div>
+                <div>${makeSlotHtml(0, "drop tag")}My Favorite Pets${makeSlotHtml(1, "drop tag")}</div>
+                <div>${makeSlotHtml(2, "drop tag")}Pets are playful and friendly.${makeSlotHtml(3, "drop tag")}</div>
+                <div style="margin-top:6px;">${makeSlotHtml(4, "drop tag")} ${makeSlotHtml(5, "drop tag")}</div>
+                <div style="padding-left:22px;">&lt;li&gt;Cat&lt;/li&gt;</div>
+                <div style="padding-left:22px;">&lt;li&gt;Dog&lt;/li&gt;</div>
+                <div style="padding-left:22px;">&lt;li&gt;Rabbit&lt;/li&gt;</div>
+                <div>${makeSlotHtml(6, "drop tag")}</div>
             `;
 
             rightCol.appendChild(poolDiv);
@@ -1696,7 +1670,30 @@
         }
 
         // ==========================================
-        // 8-10. MULTIPLE CHOICE (Q8, Q9, Q10)
+        // 7. FIX WRONG CSS VALUES WITH TEXT INPUTS (Q7)
+        // ==========================================
+        function renderTextFixQuestion(qObj) {
+            activeQuestionState = { inputs: qObj.fields };
+
+            const builderBox = document.createElement("div");
+            builderBox.className = "code-builder-box";
+            builderBox.innerHTML = `
+                <div>.card {</div>
+                ${qObj.fields.map(f => `
+                    <div style="padding-left: 22px; margin: 8px 0;">
+                        <span style="color:#7DD3FC;">${f.prop}</span>: 
+                        <input type="text" class="code-text-input" id="${f.id}" value="${f.wrongVal}" placeholder="type correct value">;
+                    </div>
+                `).join("")}
+                <div>}</div>
+                <div style="font-size:12px; color:#94A3B8; margin-top:8px;">Replace the wrong values above so they match the Target Page Description.</div>
+            `;
+
+            arenaWorkspace.appendChild(builderBox);
+        }
+
+        // ==========================================
+        // 6, 8, 9, 10. MULTIPLE CHOICE
         // ==========================================
         function renderMcqQuestion(qObj) {
             const indexedChoices = qObj.choices.map((text, idx) => ({
@@ -1828,7 +1825,7 @@
             return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
         }
 
-        // --- EVALUATE INTERACTIVE QUESTIONS (Q1–Q7) ---
+        // --- EVALUATE INTERACTIVE QUESTIONS (Q1–Q5, Q7) ---
         function evaluateCurrentInteractive(isTimeout = false) {
             if (phaseLocked) return;
             phaseLocked = true;
@@ -1868,52 +1865,7 @@
                     : (placedSummary.length ? placedSummary.join(", ") : "No items placed");
                 correctSummary = qObj.items.map(i => `${i.label} -> ${i.target === qObj.bucketA.id ? qObj.bucketA.title : qObj.bucketB.title}`).join(", ");
 
-            } else if (qObj.type === "styled_image") {
-                const s0 = activeQuestionState.slots[0];
-                const s1 = activeQuestionState.slots[1];
-                const s2 = activeQuestionState.slots[2];
-
-                const dimSet = new Set(["width", "height"]);
-                const s0Ok = dimSet.has(s0);
-                const s1Ok = dimSet.has(s1) && s1 !== s0;
-                const s2Ok = (s2 === "border");
-
-                const checks = [s0Ok, s1Ok, s2Ok];
-                checks.forEach((ok, idx) => {
-                    const slotEl = arenaWorkspace.querySelector(`.code-slot[data-slot="${idx}"]`);
-                    if (slotEl) slotEl.classList.add(ok ? "slot-correct" : "slot-wrong");
-                });
-
-                isAllCorrect = checks.every(Boolean);
-                userSummary = isTimeout && activeQuestionState.slots.every(s => s === null)
-                    ? "Time ran out (No response)"
-                    : activeQuestionState.slots.map(s => s || "[blank]").join(", ");
-                correctSummary = "width, height, border";
-
-            } else if (qObj.type === "rainbow_page") {
-                let correctSlots = 0;
-                for (let s = 0; s < 4; s++) {
-                    const chosenBlockId = activeQuestionState.slots[s];
-                    const chosenBlock = qObj.blocks.find(b => b.id === chosenBlockId);
-                    const nestEl = document.getElementById(`q3-nest-${s}`);
-                    if (chosenBlock && chosenBlock.targetSlot === s) {
-                        correctSlots++;
-                        if (nestEl) nestEl.classList.add("slot-correct");
-                    } else {
-                        if (nestEl) nestEl.classList.add("slot-wrong");
-                    }
-                }
-
-                isAllCorrect = (correctSlots === 4);
-                userSummary = isTimeout && activeQuestionState.slots.every(s => s === null)
-                    ? "Time ran out (No response)"
-                    : activeQuestionState.slots.map(id => {
-                        const b = qObj.blocks.find(x => x.id === id);
-                        return b ? `${b.open}...${b.close}` : "[blank]";
-                    }).join(" > ");
-                correctSummary = '<html>...</html> > <head>...</head> > <title>Colors of the Rainbow</title> > <body bgcolor="orange">...</body>';
-
-            } else if (qObj.type === "mammals_list" || qObj.type === "my_school" || qObj.type === "timetable") {
+            } else if (qObj.type === "css_h1" || qObj.type === "roman_combo") {
                 let correctSlots = 0;
                 qObj.expectedSlots.forEach((expectedVal, idx) => {
                     const userVal = activeQuestionState.slots[idx];
@@ -1931,6 +1883,63 @@
                     ? "Time ran out (No response)"
                     : activeQuestionState.slots.map(s => s || "[blank]").join(" ");
                 correctSummary = qObj.expectedSlots.join(" ");
+
+            } else if (qObj.type === "link_css") {
+                const expectedVal = activeQuestionState.expected[0];
+                const userVal = activeQuestionState.slots[0];
+                const slotEl = arenaWorkspace.querySelector(`.code-slot[data-slot="0"]`);
+                if (userVal === expectedVal) {
+                    isAllCorrect = true;
+                    if (slotEl) slotEl.classList.add("slot-correct");
+                } else {
+                    if (slotEl) slotEl.classList.add("slot-wrong");
+                }
+                userSummary = isTimeout && !userVal ? "Time ran out (No response)" : (userVal || "[blank]");
+                correctSummary = expectedVal;
+
+            } else if (qObj.type === "cat_page") {
+                let correctSlots = 0;
+                for (let s = 0; s < 5; s++) {
+                    const chosenBlockId = activeQuestionState.slots[s];
+                    const chosenBlock = qObj.blocks.find(b => b.id === chosenBlockId);
+                    const nestEl = document.getElementById(`q3-nest-${s}`);
+                    if (chosenBlock && chosenBlock.targetSlot === s) {
+                        correctSlots++;
+                        if (nestEl) nestEl.classList.add("slot-correct");
+                    } else {
+                        if (nestEl) nestEl.classList.add("slot-wrong");
+                    }
+                }
+
+                isAllCorrect = (correctSlots === 5);
+                userSummary = isTimeout && activeQuestionState.slots.every(s => s === null)
+                    ? "Time ran out (No response)"
+                    : activeQuestionState.slots.map(id => {
+                        const b = qObj.blocks.find(x => x.id === id);
+                        return b ? (b.close ? `${b.open}...${b.close}` : b.open) : "[blank]";
+                    }).join(" > ");
+                correctSummary = '<html>...</html> > <head>...</head> > <title>Cute Cat Page</title> > <body bgcolor="pink">...</body> > <img src="cat.jpg" alt="Cute Cat">';
+
+            } else if (qObj.type === "text_fix") {
+                let correctCount = 0;
+                const userParts = [];
+                qObj.fields.forEach(f => {
+                    const inputEl = document.getElementById(f.id);
+                    const rawVal = inputEl ? inputEl.value.trim() : "";
+                    const normVal = rawVal.toLowerCase().replace(/\s+/g, " ");
+                    inputEl.disabled = true;
+                    if (f.expected.includes(normVal)) {
+                        correctCount++;
+                        inputEl.classList.add("input-correct");
+                    } else {
+                        inputEl.classList.add("input-wrong");
+                    }
+                    userParts.push(`${f.prop}: ${rawVal || "[blank]"}`);
+                });
+
+                isAllCorrect = (correctCount === qObj.fields.length);
+                userSummary = isTimeout ? `Time ran out (${userParts.join("; ")})` : userParts.join("; ");
+                correctSummary = "font-family: Arial; color: blue; border: 2px dotted black";
             }
 
             if (isAllCorrect) {
@@ -1990,9 +1999,9 @@
 
             const noteElement = document.getElementById("handwritten-note-body");
             if (runningScore >= 8) {
-                noteElement.innerText = `Fantastic work! You scored ${runningScore} out of 10 (${percentageVal}%), mastering table attributes, dashed image borders, Roman ordered lists, and text formatting like a pro. Keep coding!`;
+                noteElement.innerText = `Fantastic work! You scored ${runningScore} out of 10 (${percentageVal}%), mastering style properties, external CSS linking, Roman numeral lists, and colspan tables like a pro. Keep coding!`;
             } else if (runningScore >= 5) {
-                noteElement.innerText = `Great effort completing all 10 challenges! You got ${runningScore} right and ${wrongAnswersCount} to review. Check the notes below to sharpen your table tags, CSS properties, and formatting!`;
+                noteElement.innerText = `Great effort completing all 10 challenges! You got ${runningScore} right and ${wrongAnswersCount} to review. Check the notes below to sharpen your CSS properties, link tags, and HTML attributes!`;
             } else {
                 noteElement.innerText = `Good practice on your HTML & CSS revision! You got ${runningScore} right and ${wrongAnswersCount} to review. Read the explanations below and try another round to build confidence!`;
             }
